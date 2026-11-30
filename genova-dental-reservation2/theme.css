@@ -557,20 +557,121 @@ html {
   text-align: center;
 }
 
-.service-figure img {
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  margin-inline: auto;
-  border-radius: 0.45rem;
-}
-
-.service-figure-phone img {
-  max-height: 22rem;
-}
-
 .service-figure figcaption {
   margin-top: 0.7rem;
+}
+
+.service-mock {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #e8dbb8;
+  border-radius: 1.25rem;
+  background: #fffef9;
+  box-shadow: 0 0.6rem 1.4rem #47361217;
+  text-align: left;
+}
+
+.service-mock-phone {
+  width: min(100%, 16rem);
+  border: 0.32rem solid #2f2b22;
+  border-radius: 1.5rem;
+}
+
+.service-mock-brand {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.45rem;
+  background: #fff0b3;
+}
+
+.service-mock-brand img {
+  width: 2rem;
+  height: auto;
+}
+
+.service-mock-brand img + img {
+  width: 3rem;
+}
+
+.service-mock-content {
+  padding: clamp(0.65rem, 2vw, 1rem);
+}
+
+.service-mock-content p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.service-mock-title {
+  color: var(--brand-ink);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.service-mock-content .service-mock-intro {
+  margin-top: 0.4rem;
+  color: var(--brand-copy);
+  font-size: 0.75rem;
+}
+
+.service-mock-content .service-mock-question {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.service-mock-options,
+.service-mock-menu {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-mock-options li,
+.service-mock-menu li {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #e8dbb8;
+  border-radius: 0.35rem;
+  background: #fff;
+  font-size: 0.75rem;
+}
+
+.service-mock-options li::before {
+  content: '○';
+  margin-inline-end: 0.35rem;
+  color: var(--brand-gold);
+}
+
+.service-mock-menu li {
+  padding: 0.45rem 0.55rem;
+}
+
+.service-mock-menu small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--brand-copy);
+  font-size: 0.72rem;
+}
+
+.service-mock-action,
+.service-mock-content .service-mock-time {
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.4rem;
+  background: #fff0b3;
+  color: var(--brand-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.service-mock-action {
+  text-align: center;
 }
 
 .service-detail-hero p {
