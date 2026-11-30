@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "genova-dental-reservation/**"
+      - "genova-dental-reservation2/**"
       - ".github/workflows/publish-dental-reservation.yml"
   workflow_dispatch:
 
@@ -31,7 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
-          cp -R genova-dental-reservation _site/
+          cp -R genova-dental-reservation genova-dental-reservation2 _site/
           touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
