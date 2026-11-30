@@ -28,3 +28,7 @@ if (supportsScrollTargets) {
 window.addEventListener('pageshow', updateStoryNavigation);
 window.addEventListener('resize', updateStoryNavigation);
 updateStoryNavigation();
+
+const consultTrigger = document.querySelector('[data-open-consult]');
+const consultDialog = document.getElementById('consult-dialog');
+consultTrigger?.addEventListener('click', () => consultDialog.showModal());
