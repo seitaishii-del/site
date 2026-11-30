@@ -46,7 +46,7 @@ html {
 }
 
 .yellow-hero {
-  padding-block: clamp(3rem, 7vw, 6.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
   background: radial-gradient(ellipse at 12% 15%, #fff9e7 0, transparent 66%),
     linear-gradient(130deg, #faf6e8 0%, #efede5 62%, #f7edcc 100%);
 }
@@ -73,21 +73,23 @@ html {
 
 .yellow-hero-kicker span:first-child {
   display: grid;
-  flex: 0 0 2.5rem;
-  height: 2.5rem;
+  flex: 0 0 clamp(2.6rem, 4.4vw, 3.625rem);
+  aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
   background: var(--brand-cream);
   color: var(--brand-ink);
+  font-size: 1.8rem;
+  font-weight: 400;
 }
 
 .yellow-hero h1 {
-  margin: 1.45rem 0 1.15rem;
+  margin: 1.45rem 0 1.6rem;
   color: var(--brand-ink);
-  font-size: clamp(1.75rem, 1.05rem + 3.3vw, 4.125rem);
-  font-weight: 800;
-  line-height: 1.42;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.65rem, 0.85rem + 2.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.075em;
 }
 
 .yellow-hero h1 em {
@@ -98,14 +100,17 @@ html {
 .yellow-hero-description {
   margin: 0;
   color: var(--brand-copy);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   line-height: 1.9;
 }
 
 .yellow-hero .yellow-hero-cta {
   justify-content: space-between;
-  width: min(100%, 22rem);
+  width: min(100%, 24.375rem);
   margin-top: 1.6rem;
-  padding: 0.9rem 1.3rem;
+  min-height: 4.9rem;
+  padding: 0.9rem 1.8rem;
   border-radius: 3rem;
   font-size: 1rem;
   white-space: normal;
@@ -130,7 +135,7 @@ html {
   position: relative;
   isolation: isolate;
   display: grid;
-  aspect-ratio: 1.09;
+  aspect-ratio: 1.02;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -158,24 +163,306 @@ html {
 .yellow-hero-visual figcaption {
   position: absolute;
   z-index: 1;
-  inset-inline-end: clamp(1rem, 3vw, 2.5rem);
-  inset-block-end: clamp(1rem, 3vw, 2.5rem);
+  inset-inline-start: clamp(1.2rem, 3.4vw, 3rem);
+  inset-block-end: clamp(1.5rem, 3.7vw, 3.25rem);
   color: #fff;
-  font-size: clamp(1.1rem, 0.7rem + 1.35vw, 1.85rem);
+  font-size: clamp(1.1rem, 0.7rem + 1.15vw, 1.5rem);
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.7;
 }
 
 .yellow-hero-visual figcaption small {
   display: block;
-  margin-bottom: 0.55rem;
-  color: var(--brand-highlight);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  margin-bottom: 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
 }
 
 @media (min-width: 56rem) {
+  .yellow-hero {
+    padding-block: 1.375rem;
+  }
+
   .yellow-hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 49vw);
+    gap: 2rem;
+    padding-inline: max(5.6%, calc((100% - 80rem) / 2)) 0;
+    align-items: start;
+  }
+
+  .yellow-hero-grid > div {
+    padding-top: 1rem;
+  }
+
+  .yellow-hero-visual {
+    max-height: 42rem;
+  }
+}
+
+.ge-ny-logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  color: #3b3933;
+  line-height: 1;
+}
+
+.ge-ny-logo .ge-ny-mark {
+  width: clamp(2.55rem, 5vw, 3.75rem);
+  height: auto;
+}
+
+.ge-ny-logo .ge-ny-word {
+  width: clamp(3.6rem, 6vw, 4.8rem);
+  height: auto;
+}
+
+.ge-ny-logo small {
+  display: block;
+  margin-top: 0.2rem;
+  font: 500 clamp(0.61rem, 1.1vw, 0.72rem)/1 Arial, sans-serif;
+  white-space: nowrap;
+}
+
+:is(.foot, .footer) .ge-ny-logo {
+  display: flex;
+  width: fit-content;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.6rem;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+.reference-benefits,
+.reference-story {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.reference-benefits {
+  padding-block: clamp(3.25rem, 6vw, 6rem);
+  background: linear-gradient(116deg, #fff1b8, #f8e6a2 43%, #f6f3e7 96%);
+}
+
+.reference-benefits .wrap,
+.reference-story .wrap {
+  max-width: 87rem;
+  padding-inline: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+.reference-benefits .section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+:is(.reference-benefits, .reference-story) .eyebrow {
+  color: var(--brand-gold);
+  font: 700 0.75rem/1.5 Arial, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.reference-benefits h2,
+.reference-story h2 {
+  margin: 1rem 0 0;
+  font-size: clamp(1.55rem, 1.3rem + 0.6vw, 2rem);
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+}
+
+.reference-benefits .heading-copy,
+.reference-benefits .value-card p,
+.reference-story .story-description,
+.reference-story .story-intro > p:last-child {
+  margin: 0;
+  color: var(--brand-copy);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.reference-benefits .value-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(0.9rem, 2vw, 1.75rem);
+}
+
+.reference-benefits .value-card {
+  padding: 1.25rem clamp(1rem, 2.1vw, 1.8rem) 1.8rem;
+  border-radius: 1.5rem;
+  background: #fff7df;
+  box-shadow: 0 1.25rem 2.5rem #7d69130b;
+}
+
+.reference-benefits .value-card > img {
+  width: 100%;
+  height: 12rem;
+  object-fit: contain;
+}
+
+.reference-benefits .value-card h3 {
+  margin: 1.05rem 0 1.2rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.reference-story {
+  padding-block: clamp(1.5rem, 4vw, 3.25rem) clamp(3.5rem, 8vw, 7rem);
+  background: linear-gradient(112deg, #f4f2e9, #eeede9 46%, #ffefba);
+}
+
+.reference-story .story-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.reference-story h2 {
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.35rem + 1vw, 2.25rem);
+}
+
+.reference-story .story-intro > p:last-child {
+  margin-top: 1.3rem;
+}
+
+.reference-story .story-nav {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  scroll-target-group: auto;
+}
+
+.reference-story .story-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 2rem;
+  background: #ffffff85;
+  color: var(--brand-copy);
+  font-size: 0.8125rem;
+}
+
+.reference-story .story-nav a:is(:target-current, [aria-current], :hover) {
+  background: #fff1bd;
+  color: #40340d;
+}
+
+.reference-story .story-nav a:is(:target-current, [aria-current]) {
+  font-weight: 700;
+}
+
+.reference-story .story-stack {
+  display: grid;
+  gap: clamp(1.6rem, 7vw, 6.25rem);
+  min-width: 0;
+}
+
+.reference-story .story-card {
+  container-type: inline-size;
+  padding: clamp(0.9rem, 1.8vw, 1.5rem);
+  border-radius: 1.65rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.8rem #29292816;
+}
+
+.reference-story .story-card-inner {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  align-items: center;
+}
+
+.reference-story .story-copy {
+  padding: 0.5rem;
+}
+
+.reference-story .story-copy h3 {
+  margin: 0 0 1.3rem;
+  font-size: clamp(1.45rem, 1.1rem + 0.85vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.reference-story .story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.8rem 0 0;
+  list-style: none;
+}
+
+.reference-story .story-tags li,
+.reference-story .story-flow {
+  border-radius: 2rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.reference-story .story-tags li {
+  color: #604805;
+  background: #fff2ca;
+}
+
+.reference-story .story-visual {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 17.5rem;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 40% 35%, #ffffff48 0 25%, #ffffff23 25% 32%, transparent 32%),
+    linear-gradient(135deg, #ffedb3, #fff8e6);
+}
+
+.reference-story .story-card:nth-child(2) .story-visual {
+  background: radial-gradient(circle at 40% 35%, #fff5 0 25%, #fff2 25% 32%, transparent 32%),
+    linear-gradient(135deg, #eae9e4, #f7f7f4);
+}
+
+.reference-story .story-visual img {
+  width: 100%;
+  height: 10.5rem;
+  object-fit: contain;
+}
+
+.reference-story .story-visual figcaption {
+  justify-self: end;
+  margin-block: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reference-story .story-flow {
+  background: #ffffffb8;
+}
+
+@container (min-width: 35rem) {
+  .reference-story .story-card-inner {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  }
+
+  .reference-story .story-visual {
+    min-height: 22rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .reference-story .story-layout {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.8fr);
+    gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .reference-story .story-sidebar {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
   }
 }
