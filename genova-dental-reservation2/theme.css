@@ -334,7 +334,6 @@ html {
   display: grid;
   gap: 0.5rem;
   margin-top: 1.15rem;
-  scroll-target-group: auto;
 }
 
 .reference-story .story-nav a {
@@ -348,19 +347,41 @@ html {
   font-size: 0.8125rem;
 }
 
-.reference-story .story-nav a:is(:target-current, [aria-current], :hover) {
+.reference-story .story-nav a:is([aria-current], :hover) {
   background: #fff1bd;
   color: #40340d;
 }
 
-.reference-story .story-nav a:is(:target-current, [aria-current]) {
+.reference-story .story-nav a[aria-current] {
   font-weight: 700;
 }
 
 .reference-story .story-stack {
-  display: grid;
-  gap: clamp(1.6rem, 7vw, 6.25rem);
   min-width: 0;
+}
+
+.story-anchor { display: block; scroll-margin-top: 1rem; }
+
+.reference-story .story-card:not(:last-child) {
+  margin-bottom: clamp(1.6rem, 7vw, 6.25rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reference-story .story-stack.is-stacking {
+    padding-bottom: clamp(7rem, 22vh, 14.5rem);
+  }
+
+  .reference-story .is-stacking .story-card {
+    position: sticky;
+    top: var(--story-top);
+    min-height: var(--story-card-height);
+    transform: scale(var(--story-scale, 1));
+    transform-origin: center top;
+  }
+
+  .reference-story .is-stacking .story-card:not(:last-child) {
+    margin-bottom: clamp(5rem, 14vh, 10rem);
+  }
 }
 
 .reference-story .story-card {
