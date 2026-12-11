@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../sections.css">
 <link rel="icon" type="image/png" href="../assets/ge-ny-mark.png">
 </head><body>
-<header class="header"><div class="wrap"><a class="ge-ny-logo" href="../" aria-label="GE-NY SMART CLINIC トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""><small>SMART CLINIC</small></span></a><nav class="links"><a href="../">TOP</a><a href="#plans">機能一覧</a><a href="#compare">連携条件</a><a class="btn" href="../#contact">導入について相談する</a></nav></div></header>
+<header class="header"><div class="wrap"><a class="ge-ny-logo" href="../" aria-label="GE-NY SMART CLINIC トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""><small>SMART CLINIC</small></span></a><nav class="links"><a href="../">TOP</a><a href="#plans">機能一覧</a><a href="#compare">連携条件</a><a class="btn" href="#contact">導入について相談する</a></nav></div></header>
 
 <main class="service-detail">
   <section class="hero service-detail-hero" aria-labelledby="service-title">
@@ -123,11 +123,34 @@
         <li><strong>自動精算機との連携</strong><p>想定している連携では、Windows 11のPCが必要です。連携可能な範囲は精算機の機種によって異なります。</p></li>
         <li><strong>レセコンとの連携・データ移行</strong><p>利用中のシステムや環境により異なるため、個別確認が必要です。</p></li>
       </ul>
-      <a class="btn" id="contact" href="../#contact">導入について相談する</a>
     </div>
   </section>
+
+<section id="contact" class="genie-contact" aria-labelledby="genie-contact-title">
+<div class="genie-contact-inner"><div class="genie-contact-copy">
+<p class="eyebrow"><i aria-hidden="true"></i> GET STARTED</p>
+<h2 id="genie-contact-title">予約の悩みから<br>医院に合う運用へ</h2>
+<p>電話予約が集中する時間帯や、予約変更を院内でどう共有しているか。いまの運用を伺い、GE-NYで見直せるところから一緒に考えます。</p>
+<ul class="genie-topics" aria-label="ご相談のテーマ"><li>電話予約</li><li>受付と空き枠の管理</li><li>定期来院</li></ul>
+</div><div class="genie-contact-visual" aria-hidden="true">
+<div class="genie-orbit"></div><div class="genie-screen"><div class="genie-screen-head"><span class="genie-screen-mark"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" alt="" width="188" height="108"></span><span>医院の予約一覧</span><i></i><i></i></div><div class="genie-screen-body"><div class="genie-screen-top"><b>予約カレンダー</b><span>日表示</span></div><div class="genie-week"><span>月</span><span>火</span><span class="is-day">水</span><span>木</span><span>金</span></div><div class="genie-table"><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span></div></div></div>
+<div class="genie-phone"><div class="genie-phone-notch"></div><span>WEB予約</span><b>来院日時を選ぶ</b><div><i>10:00</i><i>11:30</i><i>14:00</i><i>15:30</i></div><small>日時を確認</small></div><span class="genie-visual-caption">画面イメージ</span>
+</div>
+<div class="genie-actions"><button type="button" class="genie-action primary" data-open-consult><span><small>CONTACT</small><strong>導入について相談する</strong></span><i aria-hidden="true">↗</i></button><a class="genie-action secondary" href="../#flow"><span><small>GUIDE</small><strong>導入までの流れを見る</strong></span><i aria-hidden="true">↑</i></a></div><p class="genie-contact-note">導入相談の受付窓口は準備中です。</p>
+</div></section>
+<dialog class="genie-consult-dialog" id="consult-dialog" aria-labelledby="consult-dialog-title">
+  <h2 id="consult-dialog-title">導入についてのご相談</h2>
+  <p>GE-NYの導入相談窓口は準備中です。</p>
+  <form method="dialog"><button class="btn btn-main">閉じる</button></form>
+</dialog>
 </main>
 
 <footer class="footer"><div class="wrap"><div><a class="ge-ny-logo" href="../" aria-label="GE-NY SMART CLINIC トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""><small>SMART CLINIC</small></span></a><small>© GENOVA. Preview only.</small></div><div>GE-NY SMART CLINIC<br>歯科医院向け予約・患者管理クラウド</div></div></footer>
 
+<script>
+  const consultDialog = document.getElementById('consult-dialog');
+  document.querySelector('[data-open-consult]').addEventListener('click', () => {
+    consultDialog.showModal();
+  });
+</script>
 </body></html>
