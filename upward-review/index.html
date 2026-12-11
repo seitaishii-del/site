@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>上司評価アンケート</title>
+  <style>
+:root {
+  color-scheme: light;
+  font-family: "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+  color: #192e2b;
+  background: #f3f6f2;
+  --ink: #192e2b;
+  --muted: #4b605a;
+  --line: #d7e2da;
+  --teal: #1b6052;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #236e9a; outline-offset: 4px; }
+.wrap { width: min(100% - 36px, 1000px); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); background: var(--white); }
+.top { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 1.02rem; font-weight: 800; letter-spacing: .05em; }
+.badge { font-size: .77rem; color: var(--teal); }
+.badge:empty { display: none; }
+.hero { padding: clamp(28px, 6vw, 64px) 0 20px; }
+h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.25; }
+h2, h3, p { margin-top: 0; }
+h2 { margin-bottom: 10px; font-size: 1.26rem; }
+h3 { margin-bottom: 6px; font-size: 1rem; }
+p { line-height: 1.75; }
+.intro, .subtle, footer { color: var(--muted); }
+.intro { max-width: 72ch; }
+.context { display: flex; gap: 12px 32px; flex-wrap: wrap; margin: 0; }
+.context div { display: grid; gap: 3px; }
+.context dt { color: var(--muted); font-size: .78rem; }
+.context dd { margin: 0; font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.tabs button, .secondary { color: var(--teal); background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 9px 16px; font-weight: 700; }
+.tabs button[aria-pressed=true], .primary { background: var(--teal); color: var(--white); border: 1px solid var(--teal); }
+.announcement:not(:empty) { margin-bottom: 16px; padding: 14px; border-radius: 8px; background: #e4efe8; }
+.announcement.error:not(:empty) { color: #822a21; background: #fff0eb; }
+.card { margin-bottom: 16px; padding: clamp(16px, 4vw, 29px); border: 1px solid var(--line); background: var(--white); border-radius: 15px; }
+.card > :last-child { margin-bottom: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; padding: 0; list-style: none; color: var(--muted); font-size: .85rem; }
+.steps [aria-current=step] { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; font-weight: 800; }
+.progress-copy { display: flex; justify-content: space-between; gap: 10px; margin: 0; color: var(--muted); font-size: .84rem; }
+progress { width: 100%; height: 9px; border: 0; accent-color: var(--teal); }
+.scale { font-size: .83rem; color: var(--muted); }
+.question { min-inline-size: 0; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 19px; margin: 18px 0 0; }
+.question legend { display: block; width: 100%; padding: 0; font-weight: 750; }
+.question p { margin: 6px 0 10px; font-size: .93rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.choice { position: relative; display: inline-flex; min-height: 42px; }
+.choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.choice span { display: grid; place-items: center; min-width: 42px; padding-inline: 10px; color: var(--teal); border: 1px solid #bdcec4; border-radius: 8px; cursor: pointer; }
+.choice input:checked + span { background: var(--teal); border-color: var(--teal); color: var(--white); font-weight: 750; }
+.choice input:focus-visible + span { outline: 3px solid #236e9a; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 23px; }
+.primary { padding: 11px 18px; border-radius: 8px; font-weight: 750; }
+.mail-link { text-decoration: none; display: inline-block; }
+button:disabled { cursor: wait; opacity: .68; }
+.comment { display: grid; gap: 7px; margin: 18px 0; font-weight: 700; }
+textarea { display: block; width: 100%; min-height: 104px; padding: 11px; color: var(--ink); border: 1px solid #a5bab0; border-radius: 8px; resize: vertical; font-weight: 400; }
+.summary { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(260px, 1.65fr); gap: 16px; }
+.score-card { background: #164c41; color: var(--white); }
+.score-card .subtle { color: #d5ebe1; }
+.big-score { margin: 4px 0 13px; font-size: clamp(2.3rem, 7vw, 4.3rem); font-weight: 800; line-height: 1.06; font-variant-numeric: tabular-nums; }
+.bar-row { display: grid; grid-template-columns: minmax(90px, .6fr) minmax(48px, 1fr) 4rem; gap: 9px; align-items: center; margin: 12px 0; font-size: .89rem; }
+.bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { background: #e3ebe5; height: 9px; border-radius: 12px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: #31816d; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.finding-list { padding-left: 0; list-style: none; }
+.finding { padding-block: 10px; border-bottom: 1px solid var(--line); }
+.finding p { margin: 4px 0 0; font-size: .86rem; color: var(--muted); }
+.finding strong { color: var(--teal); margin-left: 6px; white-space: nowrap; }
+.improvement strong { color: #834a21; }
+details { margin: 13px 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; }
+.detail-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 6px 0; font-size: .87rem; }
+.comments li { white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 9px; }
+footer { font-size: .8rem; padding: 13px 0 25px; }
+@media (max-width: 640px) {
+  .summary, .columns { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+  
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top"><span class="brand">上司評価</span><span id="badge" class="badge"></span></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="heading">上司評価アンケート</h1>
+      <p id="intro" class="intro">読み込み中です。</p>
+      <dl id="context" class="context" hidden></dl>
+    </section>
+    <div id="tabs" class="tabs" hidden>
+      <button id="form-tab" type="button" aria-pressed="false">回答フォーム</button>
+      <button id="report-tab" type="button" aria-pressed="false">結果サンプル</button>
+    </div>
+    <div id="announcement" class="announcement" aria-live="polite"></div>
+    <div id="screen"></div>
+  </main>
+  <footer class="wrap">上司評価アンケート</footer>
+<script id="questions-data" type="application/json">[
+  {"title":"スタンス","items":[
+    ["達成への執着","目標や任された役割を、最後までやり切ろうとしている。","目標が難しくなった時点で、残りの作業と次の打ち手を伝える。"],
+    ["オーナーシップ","問題が起きたとき、自分も当事者として解決に動いている。","問題が起きたら、自分が引き受ける対応を明確にする。"],
+    ["課題発見力と推進力","目指す状態と現状の差を捉え、見つけた課題の改善を進めている。","チームで現状との差を確認し、改善の担当と期限を決める。"],
+    ["全体最適・他者支援","自チームの担当範囲を越えて、関係部署の成果にもつながるよう協力している。","関係部署が詰まっている点を確認し、引き受けられる支援を伝える。"],
+    ["ナレッジの共有","他のメンバーも仕事に活かせるよう、知識やノウハウを共有している。","うまくいった手順や判断理由を、チームで再利用できる場所に残す。"],
+    ["中長期視点の成果創出","将来の成果につながる課題や取り組みに、日頃から時間を割いている。","将来の手戻りを減らす課題を一つ選び、計画に組み込む。"],
+    ["規律・コンプライアンス","日常業務で、関係するルールや手順を守っている。","判断に迷う手順を事前に確認し、チームに扱いを共有する。"],
+    ["健全な環境・ハラスメント防止","意見が対立したときや業務が立て込んだときも、相手を尊重した言動を取っている。","意見が食い違う場面では、相手の考えを聞き、論点に沿って話す。"],
+    ["組織への協調性","組織で決まった方針の実行に、関係者と協力して取り組んでいる。","方針が決まったら、関係者と役割や進め方をすり合わせる。"],
+    ["ビジョン提示力","チームが目指す方向と、その理由を分かりやすく伝えている。","チームが目指す状態と、今の仕事がどうつながるかを伝える。"],
+    ["率先した取り組み","メンバーに求める行動を、自ら実践している。","メンバーに求める行動を、自分の仕事で先に実践して見せる。"],
+    ["仕組み構築力","担当者が変わっても業務を進められるよう、手順や判断基準を整えている。","担当者しか知らない作業を一つ選び、手順と判断基準を残す。"],
+    ["勤務上のルールの順守","遅刻・欠勤時の連絡など、チームで定められた勤務上のルールを守っている。","連絡のタイミングと共有先を確認し、日頃から運用する。"]
+  ]},
+  {"title":"マネジメント","items":[
+    ["期待値の明確化","仕事を任せるとき、何をもって完了とするかを明確に伝えている。","依頼時に、成果物と完了条件を具体的に伝える。"],
+    ["優先順位の整理","複数の業務が重なったとき、どの仕事を優先すべきかを示している。","案件が重なったら、先に進める仕事と待てる仕事を伝える。"],
+    ["業務負荷の調整","一部のメンバーに負荷が偏ったとき、業務量や担当を調整している。","担当ごとの負荷を確認し、偏りがあれば担当か期限を調整する。"],
+    ["権限委譲","仕事を任せるとき、メンバーが自分で判断してよい範囲を明確にしている。","自分で進めてよい範囲と相談してほしい条件を依頼時に伝える。"],
+    ["フィードバック","メンバーが次の行動に活かせるよう、仕事ぶりについて具体的に伝えている。","見た行動とその影響を伝え、次に試す行動を一緒に決める。"],
+    ["育成・成長支援","メンバーの経験や成長課題に応じて、新しい仕事に挑戦する機会をつくっている。","本人が伸ばしたい点を聞き、小さく試せる仕事を一つ任せる。"],
+    ["公平性","複数のメンバーに同じルールや判断基準を適用している。","担当や判断に差が出る場合は、共通の基準と判断理由を説明する。"],
+    ["相談・異論への対応","メンバーから懸念や異なる意見が出たとき、その理由を聞いている。","異論が出たら、結論を返す前に、懸念の理由と具体例を聞く。"]
+  ]},
+  {"title":"業務スキル","items":[
+    ["業務知識・専門性","業務に関する相談に対し、実務に活かせる助言をしている。","助言する際は、具体例と最初に試せる手順を添える。"],
+    ["問題分析力","問題が起きたとき、事実を確認して原因を見極めている。","事実と仮説を整理し、原因を確かめるための情報を集める。"],
+    ["意思決定力","自分の権限で判断できることは、現場の仕事が滞らないタイミングで決めている。","現場が止まりそうな判断には期限を設け、決めた内容を早めに伝える。"],
+    ["計画力","チームの目標を、担当と期限が分かる具体的な計画に落とし込んでいる。","目標を作業に分け、各作業の担当と期限を決める。"],
+    ["関係者との調整力","他部署との認識や利害にずれがあるとき、仕事を進めるための合意をつくっている。","各部署の制約を聞き、合意した対応と担当を共有する。"],
+    ["数値の活用","業務の成果や改善の効果を、関連する数値を使って確かめている。","改善前後で同じ数値を確認し、変化をチームで振り返る。"],
+    ["リスク対応力","起こりそうな問題を早めに見つけ、影響を抑える手を打っている。","計画時に起きそうな問題を一つ挙げ、兆候が出た場合の対応を決める。"],
+    ["進捗把握力","計画と実際の進み具合を照らし合わせ、遅れや行き詰まりを早めに把握している。","定期的に予定と実績を確認し、遅れが出た項目の詰まりを聞く。"],
+    ["品質確認力","成果物を確認する際、見落とすと手戻りにつながる点を具体的に指摘している。","手戻りにつながりやすい確認点を先に共有し、レビューで具体的に伝える。"],
+    ["説明力","複雑な業務や変更点について、メンバーが次に何をすればよいか分かるように説明している。","説明の最後に、対象者ごとの次の行動と期限を明示する。"]
+  ]}
+]
+</script>
+<script id="launch-mode" type="text/plain"></script>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const fragment = new URLSearchParams(location.hash.slice(1));
+const screen = byId("screen");
+const labels = ["判断できない", "当てはまらない", "あまり当てはまらない", "どちらともいえない", "やや当てはまる", "よく当てはまる"];
+const commentLabels = ["今後も続けてほしい行動", "今後変えてほしい行動"];
+const inputPrompts = [
+  "今後も続けてほしい行動は何ですか。差し支えない範囲で、具体的な場面を教えてください。",
+  "今後変えてほしい行動が一つあるとしたら何ですか。どう対応してもらえると仕事を進めやすかったですか。"
+];
+const limit = 450;
+let groups;
+let questions;
+let invite;
+let answers;
+let comments = ["", ""];
+let step = 0;
+let imported = [];
+
+function node(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined) element.textContent = value;
+  return element;
+}
+
+function button(text, style, handler) {
+  const element = node("button", style, text);
+  element.type = "button";
+  element.addEventListener("click", handler);
+  return element;
+}
+
+function status(message = "", error = false) {
+  byId("announcement").textContent = message;
+  byId("announcement").classList.toggle("error", error);
+}
+
+function view(title, intro, badge, context = {}) {
+  document.title = title;
+  byId("heading").textContent = title;
+  byId("intro").textContent = intro;
+  byId("badge").textContent = badge;
+  const description = byId("context");
+  description.replaceChildren();
+  for (const [label, value] of Object.entries(context)) {
+    const item = node("div");
+    item.append(node("dt", "", label), node("dd", "", value));
+    description.append(item);
+  }
+  description.hidden = !description.childElementCount;
+  screen.replaceChildren();
+}
+
+function card(title, detail) {
+  const element = node("section", "card");
+  const heading = node("h2", "", title);
+  heading.tabIndex = -1;
+  element.append(heading);
+  if (detail) element.append(node("p", "subtle", detail));
+  return element;
+}
+
+function encode(payload) {
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+function decode(payload) {
+  if (payload.length > 16000 || !/^[A-Za-z0-9_-]+$/.test(payload)) throw new Error("形式が不正です。");
+  const bytes = Uint8Array.from(atob(payload.replaceAll("-", "+").replaceAll("_", "/")), (character) => character.charCodeAt(0));
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+}
+
+function readInvite(value) {
+  const data = decode(value);
+  const { target, evaluator, email } = data;
+  if ([target, evaluator].some((item) => typeof item !== "string" || !item.trim() || item.length > 80) ||
+      typeof email !== "string" || email.length > 150 || !/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+    throw new Error("回答リンクの形式が不正です。");
+  }
+  return data;
+}
+
+function form(focus = false) {
+  view("上司評価アンケート",
+    "評価対象期間中に、ご自身が実際に見聞きした行動をもとに回答してください。該当する場面がなかった場合は「判断できない」を選んでください。",
+    invite ? "評価者用" : "プレビュー",
+    invite ? { "評価対象": invite.target, "評価者": invite.evaluator, "結果送付先": invite.email } : {});
+  const steps = node("ol", "steps");
+  [...groups.map((group) => group.title), "自由記述"].forEach((title, index) => {
+    const entry = node("li", "", `${index + 1}. ${title}`);
+    if (index === step) entry.setAttribute("aria-current", "step");
+    steps.append(entry);
+  });
+  const progress = node("progress");
+  progress.max = questions.length;
+  progress.value = answers.filter((value) => value !== null).length;
+  progress.setAttribute("aria-label", "選択式設問の回答進捗");
+  const progressCopy = node("p", "progress-copy");
+  const progressCount = node("span", "", `${progress.value} / ${progress.max} 問回答済み`);
+  progressCopy.append(node("span", "", "回答の進捗"), progressCount);
+  screen.append(steps, progressCopy, progress);
+
+  const group = groups[step];
+  const container = card(group?.title ?? "自由記述");
+  const fields = node("form");
+  if (group) {
+    const scale = node("p", "scale", "5 よく当てはまる ／ 4 やや当てはまる ／ 3 どちらともいえない ／ 2 あまり当てはまらない ／ 1 当てはまらない");
+    fields.append(scale);
+    group.items.forEach(([label, prompt], groupIndex) => {
+      const index = group.offset + groupIndex;
+      const fieldset = node("fieldset", "question");
+      const detail = node("p", "", prompt);
+      detail.id = `question-${index}`;
+      fieldset.setAttribute("aria-describedby", detail.id);
+      const choices = node("div", "choices");
+      for (const value of [5, 4, 3, 2, 1, 0]) {
+        const choice = node("label", "choice");
+        const input = node("input");
+        input.type = "radio";
+        input.name = `rating-${index}`;
+        input.value = value;
+        input.required = true;
+        input.checked = answers[index] === value;
+        const caption = node("span", "", value || labels[0]);
+        input.setAttribute("aria-label", value ? `${value} ${labels[value]}` : labels[0]);
+        caption.setAttribute("aria-hidden", "true");
+        input.addEventListener("change", () => {
+          answers[index] = value;
+          progress.value = answers.filter((answer) => answer !== null).length;
+          progressCount.textContent = `${progress.value} / ${progress.max} 問回答済み`;
+        });
+        choice.append(input, caption);
+        choices.append(choice);
+      }
+      fieldset.append(node("legend", "", `${index + 1}. ${label}`), detail, choices);
+      fields.append(fieldset);
+    });
+  } else {
+    fields.append(node("p", "subtle", invite ? "自由記述は任意です。評価対象者にそのまま送られます。" : "自由記述は任意です。プレビューではメールを送信しません。"));
+    inputPrompts.forEach((prompt, index) => {
+      const label = node("label", "comment", prompt);
+      const input = node("textarea");
+      input.maxLength = limit;
+      input.value = comments[index];
+      input.addEventListener("input", () => { comments[index] = input.value; });
+      label.append(input);
+      fields.append(label);
+    });
+  }
+  const actions = node("div", "actions");
+  actions.append(step > 0 ? button("前へ", "secondary", () => { step--; form(true); }) : node("span"));
+  const next = node("button", "primary", group ? "次へ" : (invite ? "メール送信へ進む" : "回答結果をプレビュー"));
+  next.type = "submit";
+  actions.append(next);
+  fields.append(actions);
+  fields.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (group) {
+      step++;
+      form(true);
+      return;
+    }
+    const response = { evaluator: invite?.evaluator ?? "プレビュー回答", target: invite?.target ?? "プレビュー", answers, comments };
+    if (invite) compose(response);
+    else report([response], "回答結果のプレビュー", true);
+  });
+  container.append(fields);
+  screen.append(container);
+  if (focus) {
+    window.scrollTo(0, 0);
+    container.querySelector("h2").focus();
+  }
+}
+
+function compose(response) {
+  view("回答をメールで送る", "ご自身のメールアプリで、宛先を確認して送信してください。集計に使う回答コードも本文に含まれます。", "評価者用", { "結果送付先": invite.email });
+  const section = card("送信内容");
+  const code = `REVIEW1:${encode(response)}`;
+  const body = [
+    `${invite.target}さんへの上司評価をお送りします。`,
+    `評価者  ${invite.evaluator}`,
+    "",
+    ...(location.protocol === "https:" ? [`結果画面  ${location.href.split("#")[0]}#report`, ""] : []),
+    "以下の回答コードを結果画面に貼り付けると、全設問の評価と自由記述を確認できます。",
+    code
+  ].join("\n");
+  const subject = `上司評価アンケート - ${invite.evaluator}`;
+  const address = `mailto:${encodeURIComponent(invite.email).replace("%40", "@")}?subject=${encodeURIComponent(subject)}`;
+  const filledAddress = `${address}&body=${encodeURIComponent(body)}`;
+  const prefill = filledAddress.length <= 1800;
+  const label = node("label", "comment", "メール本文");
+  const content = node("textarea");
+  content.readOnly = true;
+  content.value = body;
+  label.append(content);
+  if (!prefill) section.append(node("p", "subtle", "回答が長いため、本文をコピーしてからメールを開き、本文欄に貼り付けてください。"));
+  const actions = node("div", "actions");
+  const copy = button("本文をコピー", "secondary", async () => {
+    try {
+      await navigator.clipboard.writeText(body);
+      status("メール本文をコピーしました。");
+    } catch {
+      content.focus();
+      content.select();
+      status("本文を選択しました。コピーしてメールに貼り付けてください。");
+    }
+  });
+  const openMail = node("a", "primary mail-link", "メールアプリを開く");
+  openMail.href = prefill ? filledAddress : address;
+  actions.append(copy, openMail);
+  section.append(label, actions);
+  screen.append(section, button("回答に戻る", "secondary", () => { status(); form(true); }));
+  section.querySelector("h2").focus();
+}
+
+function average(values) {
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+}
+
+function format(score) {
+  return score === null ? "—" : score.toFixed(1);
+}
+
+function barRow(label, score) {
+  const row = node("div", "bar-row");
+  const track = node("div", "bar");
+  track.setAttribute("aria-hidden", "true");
+  const fill = node("span");
+  fill.style.width = `${score === null ? 0 : score / 5 * 100}%`;
+  track.append(fill);
+  row.append(node("span", "", label), track, node("strong", "", score === null ? "—" : `${format(score)} / 5`));
+  return row;
+}
+
+function findings(title, items, improvement) {
+  const empty = improvement ? "平均3.0以下の項目はありません。" : "平均4.0以上の項目はありません。";
+  const section = card(title, items.length ? (improvement ? "平均3.0以下から最大3項目" : "平均4.0以上から最大3項目") : empty);
+  if (!items.length) return section;
+  const list = node("ul", "finding-list");
+  items.forEach(({ label, prompt, action, score, count }) => {
+    const item = node("li", improvement ? "finding improvement" : "finding", label);
+    item.append(node("strong", "", `${format(score)} / 5`), node("p", "", `有効回答 ${count}件`), node("p", "", improvement ? `次に試す行動案  ${action}` : prompt));
+    list.append(item);
+  });
+  section.append(list);
+  return section;
+}
+
+function report(responses, title, preview = false) {
+  view(title, "「判断できない」は平均点の計算から除きます。自由記述は回答時の文面を表示します。",
+    preview ? "プレビュー" : "結果閲覧", responses.length ? { "評価対象": responses[0].target } : {});
+  if (!preview) screen.append(importForm());
+  if (!responses.length) return;
+  const ratings = responses.flatMap(({ answers: scores }) => scores).filter(Boolean);
+  const scores = questions.map(([label, prompt, action], index) => {
+    const values = responses.map((response) => response.answers[index]).filter(Boolean);
+    return { label, prompt, action, score: average(values), count: values.length };
+  });
+  const categories = groups.map(({ title: groupTitle, offset, items }) => {
+    const values = responses.flatMap((response) => response.answers.slice(offset, offset + items.length)).filter(Boolean);
+    return { title: groupTitle, score: average(values), count: values.length, offset, size: items.length };
+  });
+  const summary = node("div", "summary");
+  const scoreCard = card("総合スコア");
+  scoreCard.classList.add("score-card");
+  const overall = average(ratings);
+  scoreCard.append(node("p", "big-score", overall === null ? "—" : `${format(overall)} / 5`),
+    node("p", "subtle", `回答 ${responses.length}件・有効評価 ${ratings.length} / ${responses.length * questions.length}問`));
+  const categoryCard = card("カテゴリ別平均");
+  categories.forEach((category) => categoryCard.append(barRow(category.title, category.score)));
+  summary.append(scoreCard, categoryCard);
+  const ranked = scores.filter((item) => item.score !== null).sort((a, b) => b.score - a.score);
+  const high = ranked.filter((item) => item.score >= 4).slice(0, 3);
+  const low = ranked.filter((item) => item.score <= 3).reverse().slice(0, 3);
+  const narrative = card("総合分析");
+  const sortedCategories = categories.filter((item) => item.score !== null).sort((a, b) => b.score - a.score);
+  if (sortedCategories.length) {
+    const highest = sortedCategories.filter(({ score }) => score === sortedCategories[0].score);
+    narrative.append(node("p", "", `${highest.map(({ title: name }) => name).join("・")}がカテゴリ別で最も高く、平均${format(highest[0].score)}です。`));
+    if (low.length) {
+      narrative.append(node("p", "", `改善の候補は「${low.map(({ label }) => label).join("」「")}」です。自由記述に具体例があれば、次の行動を決める際に併せて確認してください。`));
+    } else {
+      narrative.append(node("p", "", "平均3.0以下の項目はありません。項目別スコアと自由記述から、継続したい行動を確認できます。"));
+    }
+  } else {
+    narrative.append(node("p", "", "すべての評価が「判断できない」のため、スコアによる分析はありません。"));
+  }
+  const columns = node("div", "columns");
+  columns.append(findings("評価された強み", high, false), findings("改善の候補", low, true));
+  const detail = card("項目別スコア");
+  categories.forEach(({ title: name, offset, size }) => {
+    const disclosure = node("details");
+    disclosure.append(node("summary", "", name));
+    scores.slice(offset, offset + size).forEach(({ label, score, count }) => {
+      const row = node("div", "detail-row");
+      row.append(node("span", "", label), node("span", "", score === null ? "判断できない" : `${format(score)} / 5（${count}件）`));
+      disclosure.append(row);
+    });
+    detail.append(disclosure);
+  });
+  const feedback = card("自由記述");
+  commentLabels.forEach((label, index) => {
+    feedback.append(node("h3", "", label));
+    const remarks = responses.map((response) => response.comments[index].trim()).filter(Boolean);
+    const list = node("ul", "comments");
+    remarks.forEach((remark) => list.append(node("li", "", remark)));
+    feedback.append(remarks.length ? list : node("p", "subtle", "記述なし"));
+  });
+  screen.append(summary, narrative, columns, detail, feedback);
+  if (preview) screen.append(button("回答フォームに戻る", "secondary", () => { setTab("form"); }));
+}
+
+function readResponse(code) {
+  const response = decode(code);
+  if (!response || [response.target, response.evaluator].some((value) => typeof value !== "string" || !value.trim() || value.length > 80) ||
+      !Array.isArray(response.answers) || response.answers.length !== questions.length || response.answers.some((score) => !Number.isInteger(score) || score < 0 || score > 5) ||
+      !Array.isArray(response.comments) || response.comments.length !== 2 || response.comments.some((comment) => typeof comment !== "string" || comment.length > limit)) {
+    throw new Error("回答コードの形式が不正です。");
+  }
+  return response;
+}
+
+function importForm() {
+  const section = card("メールから回答を取り込む", "受信したメールから、回答コードの行かメール本文を貼り付けてください。複数の回答をまとめて貼り付けられます。");
+  const label = node("label", "comment", "回答コードまたはメール本文");
+  const input = node("textarea");
+  input.maxLength = 160000;
+  label.append(input);
+  section.append(label, button("取り込む", "primary", () => {
+    try {
+      const results = [...input.value.matchAll(/REVIEW1:([A-Za-z0-9_-]+)/g)];
+      if (!results.length) throw new Error("回答コードが見つかりません。");
+      const updated = new Map(imported.map((response) => [response.evaluator, response]));
+      for (const [, code] of results) {
+        const response = readResponse(code);
+        if (updated.size && response.target !== updated.values().next().value.target) throw new Error("同じ評価対象者の回答を取り込んでください。");
+        updated.set(response.evaluator, response);
+      }
+      imported = [...updated.values()];
+      report(imported, "上司評価の結果");
+      status(`${imported.length}件の回答を表示しました。同じ評価者の回答は、最後に取り込んだ内容を表示します。`);
+    } catch (error) {
+      status(error.message || "回答コードを確認してください。", true);
+    }
+  }));
+  if (imported.length) section.append(" ", button("取り込みをクリア", "secondary", () => {
+    imported = [];
+    status();
+    report([], "上司評価の結果");
+  }));
+  return section;
+}
+
+function setTab(selected) {
+  status();
+  byId("form-tab").setAttribute("aria-pressed", selected === "form");
+  byId("report-tab").setAttribute("aria-pressed", selected === "report");
+  if (selected === "form") {
+    form();
+    return;
+  }
+  const pattern = [5, 4, 4, 5, 5, 3, 5, 4, 4, 5, 4, 3, 5, 4, 3, 2, 3, 4, 5, 4, 5, 5, 4, 5, 3, 4, 4, 3, 2, 4, 5];
+  const samples = [0, 1].map((index) => ({
+    target: "サンプル上司", evaluator: `サンプル${index + 1}`,
+    answers: pattern.map((score, position) => index && position % 6 === 0 ? 0 : score),
+    comments: index ? ["方針が変わったときの説明が分かりやすいです。", "業務が重なる時期に、担当ごとの負荷を一緒に見てほしいです。"] : ["関係部署との打ち合わせを早めに設定してもらい、進めやすかったです。", "依頼時に、自分で判断してよい範囲を明示してもらえると助かります。"]
+  }));
+  report(samples, "上司評価の結果サンプル", true);
+}
+
+async function start() {
+  try {
+    const embedded = byId("questions-data");
+    groups = embedded ? JSON.parse(embedded.textContent) : await fetch("questions.json").then((response) => {
+      if (!response.ok) throw new Error("設問を読み込めませんでした。");
+      return response.json();
+    });
+    let offset = 0;
+    for (const group of groups) {
+      group.offset = offset;
+      offset += group.items.length;
+    }
+    questions = groups.flatMap((group) => group.items);
+    answers = Array(questions.length).fill(null);
+    const embeddedMode = byId("launch-mode")?.textContent.trim();
+    if (fragment.has("invite") || embeddedMode?.startsWith("invite:")) {
+      invite = readInvite(fragment.get("invite") ?? embeddedMode.slice(7));
+      form();
+    } else if (fragment.has("report") || embeddedMode === "report") {
+      report([], "上司評価の結果");
+    } else {
+      byId("tabs").hidden = false;
+      byId("form-tab").addEventListener("click", () => setTab("form"));
+      byId("report-tab").addEventListener("click", () => setTab("report"));
+      setTab("report");
+    }
+  } catch {
+    view("ページを開けませんでした", "配布されたリンク、またはダウンロードしたプレビューを確認してください。", "");
+  }
+}
+
+start();
+</script>
+</body>
+</html>
