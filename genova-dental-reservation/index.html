@@ -152,21 +152,53 @@
 </style><link rel="stylesheet" href="./theme.css?v=typography">
 <link rel="stylesheet" href="./sections.css?v=contact">
 <style>
-.midpage-contact-wrap { margin-block: clamp(0.85rem, 2.25vw, 1.8rem); }
+#choose-by-challenge,
+#management-preview,
+#plans-overview {
+  padding-block-end: clamp(1.2rem, 3vw, 2.25rem);
+}
+.midpage-contact-wrap {
+  margin-block: 0;
+  padding-block: 0.25rem 1rem;
+}
+.midpage-contact-wrap + #management-preview,
+.midpage-contact-wrap + #more,
+.midpage-contact-wrap + #flow {
+  padding-block-start: clamp(2rem, 4vw, 3.25rem);
+}
 .midpage-contact-actions {
-  padding: clamp(0.65rem, 1.45vw, 1rem);
-  border-radius: 1.1rem;
-  background: #272726;
+  gap: 0.65rem;
+  padding: 0.4rem;
+  border: 1px solid #e4dccd;
+  border-radius: 1rem;
+  background: #fff;
+}
+.midpage-contact-actions .genie-action {
+  min-height: 3.5rem;
+  padding-block: 0.55rem;
 }
 .midpage-contact-actions .genie-action.secondary {
-  border-color: #fff;
+  border-color: #a28a5a;
   background: #fff;
   color: var(--brand-ink);
 }
 .midpage-contact-actions .genie-action.secondary i { background: #24242412; }
 .midpage-contact-actions .genie-action:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  outline: 2px solid #62430a;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .midpage-contact-actions.has-entered {
+    animation: midpage-contact-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .midpage-contact-actions .genie-action i { transition: transform 180ms ease; }
+  .midpage-contact-actions .genie-action:is(:hover, :focus-visible, :active) i {
+    transform: translate(0.18rem, -0.18rem);
+  }
+}
+@keyframes midpage-contact-enter {
+  from { transform: translateY(0.75rem); }
+  to { transform: translateY(0); }
 }
 #management-preview .management-data-flow {
   margin: clamp(2.75rem, 6vw, 5.25rem) auto 0;
@@ -981,7 +1013,7 @@
   </div>
 </section>
 
-<div class="wrap midpage-contact-wrap">
+<div class="wrap midpage-contact-wrap" id="feature-contact-actions">
   <div class="genie-actions midpage-contact-actions" role="group" aria-label="機能一覧からの資料請求・相談">
     <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
     <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
@@ -1041,7 +1073,7 @@
   </figure>
 </section>
 
-<div class="wrap midpage-contact-wrap">
+<div class="wrap midpage-contact-wrap" id="data-contact-actions">
   <div class="genie-actions midpage-contact-actions" role="group" aria-label="データ活用からの資料請求・相談">
     <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
     <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
@@ -1179,7 +1211,7 @@
   </tbody>
 </table></div></section>
 
-<div class="wrap midpage-contact-wrap">
+<div class="wrap midpage-contact-wrap" id="plan-contact-actions">
   <div class="genie-actions midpage-contact-actions" role="group" aria-label="プラン比較からの資料請求・相談">
     <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
     <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
@@ -1205,9 +1237,23 @@
   <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
   <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
 </div>
-<p class="genie-contact-note">GENOVAのサービス窓口で、お問い合わせ内容に「GE-NYの資料請求」または「GE-NYの導入相談」とご記入ください。</p>
 </div></section>
 
 </main>
 <footer class="foot"><div class="wrap"><div><a class="ge-ny-logo" href="#top" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="./assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="./assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><small>© GENOVA / Design prototype.</small></div><div>※本ページはデザイン確認用です。<br>参考元サービスの導入実績・医院インタビューは掲載していません。</div></div></footer><div class="sticky"><a href="#features" class="btn btn-alt">機能を見る</a><a href="#contact" class="btn btn-main">導入について相談する</a></div>
+<script>
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const contactActionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('has-entered');
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('.midpage-contact-actions').forEach((group) => {
+      contactActionObserver.observe(group);
+    });
+  }
+</script>
 </body></html>
