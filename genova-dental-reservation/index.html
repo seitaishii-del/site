@@ -448,42 +448,22 @@
   filter: drop-shadow(0.6rem 1.1rem 1rem #34281955);
 }
 .hero-device-stage .laptop-screen {
-  container-type: inline-size;
-  aspect-ratio: 1.62;
+  position: relative;
+  aspect-ratio: 1685 / 942;
   overflow: hidden;
   border: clamp(3px, 0.62vw, 8px) solid #292929;
   border-radius: 5% / 8%;
-  background: #fffdf7;
-  color: #25221c;
+  background: #f7f5ef;
 }
-.hero-device-stage .laptop-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4% 5%;
-  border-bottom: 1px solid #e9e3d3;
-  background: #fff;
-  font-size: 5cqw;
+.hero-device-stage .laptop-screen img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
 }
-.hero-device-stage .laptop-topbar span { color: #735519; font-size: 0.74em; }
-.hero-device-stage .laptop-schedule {
-  display: grid;
-  grid-template-columns: 0.85fr repeat(3, minmax(0, 1fr));
-  gap: 1.6cqw;
-  padding: 4% 5%;
-  align-items: center;
-  font-size: 4cqw;
-  text-align: center;
-}
-.hero-device-stage .laptop-schedule span {
-  overflow: hidden;
-  padding: 0.9cqw 0;
-  border-radius: 2px;
-  background: #f0eee6;
-  white-space: nowrap;
-}
-.hero-device-stage .laptop-schedule .booked { background: #ffe29a; }
-.hero-device-stage .laptop-schedule .arrived { background: #deecd9; }
 .hero-device-stage .device-laptop::after {
   display: block;
   width: 112%;
@@ -776,7 +756,7 @@
         <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ・相談はこちら</strong><i aria-hidden="true">↗</i></a>
       </div>
     </div>
-    <figure class="yellow-hero-visual hero-device-stage" aria-label="GE-NYのロゴを表示するデスクトップPCと、予約簿を表示するノートPC">
+    <figure class="yellow-hero-visual hero-device-stage" aria-label="GE-NYのロゴを表示するデスクトップPCと、予約管理のデモ画面を表示するノートPC">
       <div class="device-monitor" aria-hidden="true">
         <div class="monitor-screen">
           <div class="monitor-logo">
@@ -787,14 +767,7 @@
       </div>
       <div class="device-laptop" aria-hidden="true">
         <div class="laptop-screen">
-          <div class="laptop-topbar"><b>予約カレンダー</b><span>日表示</span></div>
-          <div class="laptop-schedule">
-            <b>時間</b><b>診療台 1</b><b>診療台 2</b><b>診療台 3</b>
-            <time>09:00</time><span class="booked">初診</span><span class="arrived">来院済</span><span>空き</span>
-            <time>09:30</time><span>空き</span><span class="booked">定期検診</span><span class="booked">再診</span>
-            <time>10:00</time><span class="arrived">来院済</span><span>空き</span><span class="booked">初診</span>
-            <time>10:30</time><span class="booked">再診</span><span class="booked">定期検診</span><span>空き</span>
-          </div>
+          <img src="./assets/ge-ny-reservation-screen.png" width="1685" height="942" alt="" decoding="async">
         </div>
       </div>
     </figure>
