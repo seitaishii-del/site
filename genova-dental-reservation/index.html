@@ -152,7 +152,7 @@
 </style><link rel="stylesheet" href="./theme.css?v=typography">
 <link rel="stylesheet" href="./sections.css?v=contact">
 <style>
-#choose-by-challenge,
+#product-screen,
 #management-preview,
 #plans-overview {
   padding-block-end: clamp(2.1rem, 5vw, 3.85rem);
@@ -161,7 +161,7 @@
   margin-block: 0;
   padding-block: 0.25rem 1rem;
 }
-.midpage-contact-wrap + #management-preview,
+.midpage-contact-wrap + #core-features,
 .midpage-contact-wrap + #more,
 .midpage-contact-wrap + #flow {
   padding-block-start: clamp(2rem, 4vw, 3.25rem);
@@ -347,7 +347,7 @@
 }
 .ge-ny-concept .concept-circles {
   display: flex;
-  width: min(100%, 58rem);
+  width: min(100%, 65rem);
   padding: 0;
   margin: clamp(1.8rem, 4vw, 3.35rem) auto 0;
   list-style: none;
@@ -360,11 +360,36 @@
   border: clamp(2px, 0.25vw, 3px) solid #c68c16;
   border-radius: 50%;
   background: rgb(255 220 112 / 29%);
-  color: #76500b;
-  font-size: clamp(1.15rem, 3.6vw, 2.75rem);
-  font-weight: 900;
 }
 .ge-ny-concept .concept-circles li + li { margin-inline-start: -8.5%; }
+.ge-ny-concept .concept-circle-copy {
+  position: relative;
+  z-index: 1;
+  width: 60%;
+  text-align: center;
+}
+.ge-ny-concept .concept-circle-copy h3 {
+  margin: 0 0 0.45rem;
+  color: #76500b;
+  font-size: clamp(1.5rem, 3.2vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.ge-ny-concept .concept-circle-copy p {
+  margin: 0;
+  color: var(--brand-reading);
+  font-size: clamp(0.875rem, 1.4vw, 1.05rem);
+  line-height: 1.65;
+}
+@media (max-width: 47.99rem) {
+  .ge-ny-concept .concept-circles {
+    width: min(100%, 16rem);
+    flex-direction: column;
+  }
+  .ge-ny-concept .concept-circles li { flex: 0 0 auto; }
+  .ge-ny-concept .concept-circles li + li { margin: -0.75rem 0 0; }
+  .ge-ny-concept .concept-circle-copy { width: 72%; }
+}
 .yellow-hero .hero-device-stage {
   display: block;
   aspect-ratio: 1.12;
@@ -781,10 +806,16 @@
     <p class="eyebrow">CONCEPT</p>
     <h2 class="concept-heading" id="benefits-title">診療も経営も教育も、<wbr><span>GE-NY</span>ひとつで。</h2>
     <p class="concept-copy">予約・問診・診療記録を院内で共有し、来院後のフォローやスタッフの引き継ぎに活用できます。患者さんへの対応をチームで支えます。</p>
-    <ul class="concept-circles">
-      <li>診療</li>
-      <li>経営</li>
-      <li>教育</li>
+    <ul class="concept-circles" role="list">
+      <li>
+        <div class="concept-circle-copy"><h3>診療</h3><p>スムーズな診療フローと質の高い患者対応で、日々の臨床業務を強力にサポート。</p></div>
+      </li>
+      <li>
+        <div class="concept-circle-copy"><h3>経営</h3><p>散逸しがちな医院データを一元管理し、持続可能で安定した経営基盤を構築。</p></div>
+      </li>
+      <li>
+        <div class="concept-circle-copy"><h3>教育</h3><p>業務の標準化とナレッジ共有により、スタッフが自律して活躍できる環境づくり。</p></div>
+      </li>
     </ul>
   </div>
 </section>
@@ -828,6 +859,13 @@
  </figure>
  </div>
 </section>
+
+<div class="wrap midpage-contact-wrap" id="feature-contact-actions">
+  <div class="genie-actions midpage-contact-actions" role="group" aria-label="予約画面プレビューからの資料請求・相談">
+    <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
+    <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
+  </div>
+</div>
 
 <section id="core-features" class="section features"><div class="wrap"><div class="center"><span class="eyebrow">CORE FEATURES</span><h2 class="h2">歯科医院に必要な機能を、<br><span class="accent">ひとつにつなぐ。</span></h2><p class="lead">患者さんの来院前から診療後まで。医院の業務を見渡す主要機能をご紹介します。</p></div>
 <div class="feature"><div><span class="feature-num">01</span><span class="feature-tag">RESERVATION</span><h3>Web予約で、<br>受付業務をもっと効率的に。</h3><p>いつでも予約できるWeb予約と、予約枠の管理を一つに。受付業務の負担を軽減し、診療や患者対応に集中しやすい環境を目指します。</p><div class="checklist"><span>初診・再診のWeb予約</span><span>予約枠・変更の管理</span><span>キャンセル時の自動メール</span></div></div><div class="feature-visual"><div class="ui-wrap"><div class="ui-header">予約スケジュール <span>画面イメージ</span></div><div class="ui-calendar"><div class="ui-day"><b>MON</b><i></i><i></i><i></i></div><div class="ui-day"><b>TUE</b><i></i><i></i><i></i></div><div class="ui-day"><b>WED</b><i></i><i></i><i></i></div><div class="ui-day"><b>THU</b><i></i><i></i><i></i></div><div class="ui-day"><b>FRI</b><i></i><i></i><i></i></div></div><div class="ui-foot"><i></i><i></i><i></i></div></div></div></div>
@@ -1030,13 +1068,6 @@
     <p class="overview-feature-note">掲載の画面はGE-NYの機能を説明するためのイメージです。</p>
   </div>
 </section>
-
-<div class="wrap midpage-contact-wrap" id="feature-contact-actions">
-  <div class="genie-actions midpage-contact-actions" role="group" aria-label="機能一覧からの資料請求・相談">
-    <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
-    <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
-  </div>
-</div>
 
 <section class="editorial" id="management-preview"><div class="wrap editorial-grid"><figure class="editorial-box clinic-laptop-figure">
   <div class="clinic-laptop" role="img" aria-label="予約と患者フォロー、治療の進捗を一覧で確認するGE-NYの管理画面イメージ">
