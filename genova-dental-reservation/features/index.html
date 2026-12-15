@@ -8,6 +8,62 @@
 </style><link rel="stylesheet" href="../theme.css?v=ge-ny">
 <link rel="stylesheet" href="../sections.css">
 <link rel="icon" type="image/png" href="../assets/ge-ny-mark.png">
+<style>
+.feature-catalog { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
+.feature-catalog nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.3rem 0 2.25rem;
+}
+.feature-catalog nav a {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #e7d5a4;
+  border-radius: 0.55rem;
+  background: #fff9e8;
+  color: #553c10;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.feature-catalog nav a:hover, .feature-catalog nav a:focus-visible { background: #ffe8a5; }
+.feature-catalog .feature-group { margin-top: 2.25rem; scroll-margin-top: 7rem; }
+.feature-catalog .feature-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #f0c24f;
+}
+.feature-catalog .feature-group-heading h3 {
+  margin: 0;
+  color: #282218;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+}
+.feature-catalog .feature-group-heading a, .feature-catalog .feature-plan-link {
+  color: #765015;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.feature-catalog .feature-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+}
+.feature-catalog .feature-items article {
+  padding: 1rem 1.1rem;
+  border: 1px solid #eee4cb;
+  border-radius: 0.75rem;
+  background: #fffdf7;
+}
+.feature-catalog .feature-items h4 { margin: 0 0 0.35rem; color: #282218; font-size: 1rem; }
+.feature-catalog .feature-items p { margin: 0; color: #4c4235; font-size: 0.88rem; line-height: 1.75; }
+.feature-catalog .feature-plan-link { display: inline-block; margin-top: 1.35rem; }
+</style>
 </head><body>
 <header class="header"><div class="wrap"><a class="ge-ny-logo" href="../" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><nav class="links"><a href="../">TOP</a><a href="#plans">機能一覧</a><a href="#compare">連携条件</a><a class="btn" href="#contact">導入について相談する</a></nav></div></header>
 
@@ -20,14 +76,66 @@
       <a class="btn" href="#plans">機能一覧を見る</a>
     </div>
   </section>
-  <section id="plans" class="section plans"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="title">3つのプランで、<br><span style="color:#8a6315">歯科医院の成長をサポート。</span></h2><p class="lead">まずは予約業務から。次に継続来院、そして治療計画の運用まで。目的に応じた機能を紹介します。</p></div><div class="cards">
-<article class="plan"><div class="plan-art"><img class="editorial-asset animated-icon" src="https://genie-dc.com/img/starter/illust-img.webp" alt="受付業務とWeb予約のイラスト" loading="lazy" onerror="this.style.display='none'"></div><div class="plan-inner"><span class="plan-eng">STARTER</span><h3>スターター</h3><span class="pill">受付効率化・患者増加</span><ul><li>中断患者のリストアップ・自動連絡</li><li>診療内容やシフトに応じたWeb予約</li><li>患者向け診察券アプリ</li></ul><a class="plan-link" href="#starter">詳しい機能を見る ↗</a></div></article>
-<article class="plan"><div class="plan-art"><img class="editorial-asset animated-icon" src="https://genie-dc.com/img/standard/illust-img.webp" alt="スタンダードプランの歯科イラスト" loading="lazy" onerror="this.style.display='none'"></div><div class="plan-inner"><span class="plan-eng">STANDARD</span><h3>スタンダード</h3><span class="pill">メンテナンス患者の継続</span><ul><li>離脱ポイント・スタッフ別の継続状況</li><li>担当患者リストによるフォロー</li><li>クラウドカルテ・患者説明支援</li></ul><a class="plan-link" href="#standard">詳しい機能を見る ↗</a></div></article>
-<article class="plan"><div class="plan-art"><img class="editorial-asset animated-icon" src="https://genie-dc.com/img/pro/illust-img.webp" alt="治療説明する歯科医師のイラスト" loading="lazy" onerror="this.style.display='none'"></div><div class="plan-inner"><span class="plan-eng">PRO</span><h3>プロ</h3><span class="pill">治療提案・自費診療の支援</span><ul><li>治療計画書の作成支援</li><li>提案状況の管理・レビュー</li><li>治療進捗の可視化</li></ul><a class="plan-link" href="#pro">詳しい機能を見る ↗</a></div></article></div><p class="note" style="margin-top:20px">プランは構成案です。GE-NYでの提供機能・区分・料金は確認中です。</p></div></section>
+  <section id="plans" class="section feature-catalog" aria-labelledby="function-summary">
+    <div class="wrap">
+      <h2 class="h2" id="function-summary">機能一覧</h2>
+      <nav aria-label="機能カテゴリ">
+        <a href="#feature-appointment">予約・受付</a>
+        <a href="#feature-followup">患者フォロー</a>
+        <a href="#feature-clinical">診療記録・情報共有</a>
+        <a href="#feature-connections">提供条件を確認する機能</a>
+      </nav>
+      <section class="feature-group" id="feature-appointment" aria-labelledby="feature-appointment-title">
+        <div class="feature-group-heading">
+          <h3 id="feature-appointment-title">予約・受付</h3>
+          <a href="#starter">活用イメージを見る ↗</a>
+        </div>
+        <div class="feature-items">
+          <article id="web-booking"><h4>予約簿・Web予約</h4><p>電話・窓口・Webの予約を一つの予約簿で確認できます。受付では診療台別の空き枠や来院状況を見ながら日程を調整し、患者さんは診療時間外でもWebから予約できます。</p></article>
+          <article id="web-intake"><h4>Web問診</h4><p>患者さんが来院前にスマートフォンで問診票を入力し、医院は受付前に回答を確認できます。医院ごとに質問項目を設定できます。</p></article>
+          <article id="line-reminder"><h4>LINE連携</h4><p>予約日前のリマインドや、次回の予約が決まっていない方への案内をLINEで送れます。医院のLINE公式アカウントが必要です。</p></article>
+        </div>
+      </section>
+      <section class="feature-group" id="feature-followup" aria-labelledby="feature-followup-title">
+        <div class="feature-group-heading">
+          <h3 id="feature-followup-title">患者フォロー</h3>
+          <a href="#standard">活用イメージを見る ↗</a>
+        </div>
+        <div class="feature-items">
+          <article id="patient-followup"><h4>未予約患者の管理・分析</h4><p>次回予約がない方を抽出して再来院を案内し、新患数やキャンセル率、継続来院の状況を確認できます。患者リストや診療ステータスを使った担当者別フォローの提供範囲はご確認ください。</p></article>
+          <article id="patient-app"><h4>デジタル診察券</h4><p>患者さんが予約やお知らせをスマートフォンで確認できます。本人と家族の診察券をまとめて管理し、来院時のチェックインにも使えます。</p></article>
+        </div>
+      </section>
+      <section class="feature-group" id="feature-clinical" aria-labelledby="feature-clinical-title">
+        <div class="feature-group-heading">
+          <h3 id="feature-clinical-title">診療記録・情報共有</h3>
+          <a href="#pro">活用イメージを見る ↗</a>
+        </div>
+        <div class="feature-items">
+          <article id="clinical-records"><h4>サブカルテ・検査記録</h4><p>歯科医師や歯科衛生士が職種別に経過を記録し、歯周組織検査や過去の記録を院内で確認できます。</p></article>
+          <article id="image-files"><h4>画像・資料管理</h4><p>口腔内写真やPDFを患者さんごとに整理し、診察券アプリを通じて医院と患者さんの間で共有できます。</p></article>
+          <article id="treatment-plan"><h4>治療計画・患者説明資料</h4><p>検査結果や口腔内写真などを参照して計画と説明資料を作成し、院内で治療方針や進捗を確認する使い方です。GE-NYでの提供範囲は確認中です。</p></article>
+        </div>
+      </section>
+      <section class="feature-group" id="feature-connections" aria-labelledby="feature-connections-title">
+        <div class="feature-group-heading">
+          <h3 id="feature-connections-title">提供条件を確認する機能</h3>
+          <a href="#compare">連携条件を見る ↗</a>
+        </div>
+        <div class="feature-items">
+          <article id="google-booking"><h4>Google検索・マップからの予約</h4><p>ジニーでは、医院を検索した患者さんがそのままWeb予約に進めます。GE-NYでの連携可否は導入時にご確認ください。</p></article>
+          <article id="team-communication"><h4>院内コミュニケーション</h4><p>ジニーでは、診療の進捗を院内の連絡ツールへ通知し、申し送りや症例相談に活用できます。GE-NYでの対応ツールと連携可否は確認中です。</p></article>
+          <article id="reception-display"><h4>診療・会計の呼び出し</h4><p>ジニーでは、待合室の画面に受付番号を表示して診療や会計を案内できます。GE-NYでの提供可否は確認中です。</p></article>
+          <article id="online-payment"><h4>オンライン決済</h4><p>ジニーでは、診察券アプリからクレジットカードで支払えます。GE-NYでの提供可否は確認中です。</p></article>
+        </div>
+      </section>
+      <a class="feature-plan-link" href="../#plans-overview">GE-NYのプラン比較を見る ↗</a>
+    </div>
+  </section>
   <section id="starter" class="section service-topic" aria-labelledby="booking-title">
     <div class="wrap service-showcase">
       <div>
-        <p class="eyebrow">STARTER ｜ スターター</p>
+        <p class="eyebrow">受付での活用例</p>
         <h2 class="h2" id="booking-title">予約・受付</h2>
         <ul class="service-function-list">
           <li><strong>予約管理</strong><p>ユニット別の予約枠や来院ステータスを確認。医院の予定に合わせて予約枠をブロックできます。</p></li>
@@ -51,13 +159,13 @@
     </div>
     <div class="wrap service-expanded">
       <article><h3>診療内容・ユニット・シフトに合わせたWeb予約</h3><p>初診・再診の診療内容やスタッフの勤務状況に応じて予約枠を設定し、患者さんが予約可能な日時を選べる運用に。</p></article>
-      <article><h3>予約変更とキャンセルへの対応</h3><p>受付で変更・空き枠を確認。キャンセル時の自動メールなど、予約状況に応じたご案内を支援します。</p></article>
+      <article><h3>予約変更とキャンセルへの対応</h3><p>受付で変更後の日時と空き枠を確認し、患者さんへの案内に使えます。通知の種類や設定はご利用条件をご確認ください。</p></article>
     </div>
   </section>
   <section id="standard" class="section service-topic" aria-labelledby="follow-up-title">
     <div class="wrap service-showcase">
       <div>
-        <p class="eyebrow">STANDARD ｜ スタンダード</p>
+        <p class="eyebrow">再来院フォローの活用例</p>
         <h2 class="h2" id="follow-up-title">継続来院のフォロー</h2>
         <ul class="service-function-list">
           <li><strong>担当患者リスト</strong><p>患者さんの通院状況を担当者別に確認し、治療やメンテナンスが途切れた方への連絡に活用できます。</p></li>
@@ -89,7 +197,7 @@
   </section>
   <section id="pro" class="section service-topic" aria-labelledby="sharing-title">
     <div class="wrap">
-      <p class="eyebrow">PRO ｜ プロ</p>
+      <p class="eyebrow">診療チームでの活用例</p>
       <h2 class="h2" id="sharing-title">院内と患者さんの情報共有</h2>
       <ul class="service-function-list">
         <li><strong>画像管理・共有</strong><p>口腔内写真やPDFなどの資料を患者さんごとに整理。医院と患者さんの間で資料を共有できます。</p></li>
@@ -103,17 +211,6 @@
       <article><h3>院内ミーティングでのデータ活用</h3><p>予約・患者フォロー・治療の状況を確認し、医院の改善や役割分担を話し合う材料にします。</p></article>
     </div>
   </section>
-  <section id="function-summary" class="section service-topic" aria-labelledby="function-summary-title">
-  <div class="wrap">
-    <h2 class="h2" id="function-summary-title">機能一覧から、導入の目的を整理。</h2>
-    <dl class="service-summary">
-      <div><dt><a href="#starter">予約・受付</a></dt><dd>Web予約、予約枠管理、Web問診、LINE予約リマインド</dd></div>
-      <div><dt><a href="#standard">継続来院・患者フォロー</a></dt><dd>担当患者リスト、継続状況の確認、デジタル診察券</dd></div>
-      <div><dt><a href="#pro">治療計画・院内共有</a></dt><dd>治療計画書、提案レビュー、治療進捗、画像と検査情報の共有</dd></div>
-    </dl>
-    <p class="service-note">医院の業務別に整理した機能例です。各プランに含まれる範囲は確認中です。</p>
-  </div>
-</section>
 
 <section id="compare" class="section service-overview" aria-labelledby="conditions-title">
     <div class="wrap">
