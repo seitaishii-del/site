@@ -107,6 +107,57 @@
 </style><link rel="stylesheet" href="./theme.css?v=stack">
 <link rel="stylesheet" href="./sections.css">
 <style>
+.ge-ny-concept {
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+  scroll-margin-top: 6rem;
+  background: #fff;
+}
+.ge-ny-concept .concept-heading {
+  margin: 0.55rem 0 0;
+  max-width: 30ch;
+  color: var(--brand-ink);
+  font-size: clamp(1.7rem, 4.25vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.ge-ny-concept .concept-heading span { color: #876018; }
+.ge-ny-concept .concept-heading::after {
+  display: block;
+  width: clamp(3rem, 9vw, 7rem);
+  height: 0.25rem;
+  margin-top: clamp(0.8rem, 2vw, 1.5rem);
+  border-radius: 1rem;
+  background: var(--brand-yellow);
+  content: "";
+}
+.ge-ny-concept .concept-copy {
+  max-width: 55ch;
+  margin: clamp(0.9rem, 2.2vw, 1.7rem) 0 0;
+  color: #514737;
+  font-size: clamp(0.95rem, 1.65vw, 1.22rem);
+  line-height: 1.9;
+}
+.ge-ny-concept .concept-circles {
+  display: flex;
+  width: min(100%, 58rem);
+  padding: 0;
+  margin: clamp(1.8rem, 4vw, 3.35rem) auto 0;
+  list-style: none;
+}
+.ge-ny-concept .concept-circles li {
+  display: grid;
+  flex: 0 0 39%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: clamp(2px, 0.25vw, 3px) solid #c68c16;
+  border-radius: 50%;
+  background: rgb(255 220 112 / 29%);
+  color: #76500b;
+  font-size: clamp(1.15rem, 3.6vw, 2.75rem);
+  font-weight: 900;
+}
+.ge-ny-concept .concept-circles li + li { margin-inline-start: -8.5%; }
 .yellow-hero .hero-device-stage {
   display: block;
   aspect-ratio: 1.12;
@@ -323,24 +374,18 @@
   </div>
 </section>
 
-<section id="concept" class="reference-benefits" aria-labelledby="benefits-title"><div class="wrap reference-benefits-content"><div class="section-heading"><div>
-  <p class="eyebrow">CONCEPT</p><h2 id="benefits-title">診療も経営も教育も、<br>GE-NYひとつで。</h2></div>
-  <p class="heading-copy">予約から診療後のフォローまで、<br>院内で必要な情報を共有。<br>スタッフの連携と患者さんとの信頼関係を支えます。</p></div><div class="value-grid">
-  <article class="value-card gold">
-  <img src="assets/journey-reception.png" alt="受付の応対を示すイラスト" loading="lazy">
-  <h3>診療</h3>
-  <p>予約・問診・診療情報を共有し、受付から診療までの流れを整えます。担当が変わっても、患者さんへの対応を引き継ぎやすくします。</p>
-  </article>
-  <article class="value-card green">
-  <img src="assets/journey-recall.png" alt="継続来院を支援するイラスト" loading="lazy">
-  <h3>経営</h3>
-  <p>予約や来院状況を一元管理。キャンセルや次回未予約の状況を把握し、医院の運用改善に活かします。</p>
-  </article>
-  <article class="value-card blue">
-  <img src="assets/journey-care.png" alt="患者さんと治療について相談するイラスト" loading="lazy">
-  <h3>教育</h3>
-  <p>診療記録や説明資料を院内で共有。対応手順を振り返り、スタッフの引き継ぎや育成に活かせます。</p>
-  </article></div></div></section>
+<section id="concept" class="ge-ny-concept" aria-labelledby="benefits-title">
+  <div class="wrap">
+    <p class="eyebrow">CONCEPT</p>
+    <h2 class="concept-heading" id="benefits-title">診療も経営も教育も、<wbr><span>GE-NY</span>ひとつで。</h2>
+    <p class="concept-copy">予約・問診・診療記録を院内で共有し、来院後のフォローやスタッフの引き継ぎに活用できます。患者さんへの対応をチームで支えます。</p>
+    <ul class="concept-circles">
+      <li>診療</li>
+      <li>経営</li>
+      <li>教育</li>
+    </ul>
+  </div>
+</section>
 
 <section class="editorial tint swoop" id="choose-by-challenge"><div class="wrap"><div class="center"><span class="eyebrow">YOUR CLINIC, YOUR CHALLENGE</span><h2 class="h2">歯科医院の「変えたい」を、<br><span class="accent">機能で解決する。</span></h2><p class="lead">医院の課題から、最適な機能にアクセス。まずは気になるテーマからご覧ください。</p></div><div class="issues"><article class="issue"><span class="tag">収益改善</span><div class="symbol">¥</div><strong>自費診療の提案を充実させたい</strong><a href="./features/#pro">関連機能を見る ↗</a></article><article class="issue"><span class="tag">メンテナンス</span><div class="symbol">↗</div><strong>継続来院を増やしたい</strong><a href="./features/#standard">関連機能を見る ↗</a></article><article class="issue"><span class="tag">新規予約</span><div class="symbol">▦</div><strong>予約しやすい医院にしたい</strong><a href="./features/#starter">関連機能を見る ↗</a></article><article class="issue"><span class="tag">患者フォロー</span><div class="symbol">↻</div><strong>中断リスクのある患者を把握したい</strong><a href="./features/#standard">関連機能を見る ↗</a></article><article class="issue"><span class="tag">受付業務</span><div class="symbol">☑</div><strong>予約対応の負担を減らしたい</strong><a href="./features/#starter">関連機能を見る ↗</a></article><article class="issue"><span class="tag">治療提案</span><div class="symbol">♡</div><strong>治療計画を分かりやすく伝えたい</strong><a href="./features/#pro">関連機能を見る ↗</a></article></div></div></section>
 
