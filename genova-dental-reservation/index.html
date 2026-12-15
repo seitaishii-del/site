@@ -152,6 +152,102 @@
 </style><link rel="stylesheet" href="./theme.css?v=typography">
 <link rel="stylesheet" href="./sections.css?v=contact">
 <style>
+#management-preview .management-data-flow {
+  margin: clamp(2.75rem, 6vw, 5.25rem) auto 0;
+}
+.management-data-flow figcaption {
+  margin: 0 0 clamp(1rem, 3vw, 1.8rem);
+}
+.management-data-flow .management-data-title {
+  margin: 0.45rem 0 0;
+  color: var(--brand-ink);
+  font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.45;
+}
+.management-data-flow .management-data-grid {
+  display: grid;
+  gap: 0.6rem;
+}
+.management-data-flow .data-source,
+.management-data-flow .data-shared article {
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--brand-outline);
+  border-radius: 0.8rem;
+  background: #fff8e8;
+}
+.management-data-flow h4 {
+  margin: 0 0 0.6rem;
+  color: var(--brand-ink);
+  font-size: 1.02rem;
+}
+.management-data-flow .data-source ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.management-data-flow .data-source li {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ad9464;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--brand-ink);
+  font-size: 0.86rem;
+}
+.management-data-flow .data-source a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #62430a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.management-data-flow .data-hub {
+  display: grid;
+  min-height: 9rem;
+  padding: clamp(1rem, 2.7vw, 1.8rem);
+  place-items: center;
+  border: 2px solid #ae790a;
+  border-radius: 1rem;
+  background: #fff;
+}
+.management-data-flow .data-hub-logo {
+  display: grid;
+  width: min(100%, 19rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: 0.4rem;
+}
+.management-data-flow .data-hub-logo img { display: block; width: 100%; height: auto; }
+.management-data-flow .data-arrow {
+  display: block;
+  width: 2.15rem;
+  height: auto;
+  margin: auto;
+  transform: rotate(90deg);
+  fill: none;
+  stroke: #8b5d13;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.management-data-flow .data-shared { display: grid; gap: 0.55rem; }
+#management-preview .management-data-flow .data-shared p {
+  margin: 0;
+  color: var(--brand-reading);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+@media (min-width: 53rem) {
+  .management-data-flow .management-data-grid {
+    grid-template-columns: minmax(0, 0.94fr) 2.15rem minmax(0, 1.12fr) 2.15rem minmax(0, 1.18fr);
+  }
+  .management-data-flow .data-arrow { transform: none; }
+}
 .ge-ny-concept {
   padding-block: clamp(3.75rem, 8vw, 7rem);
   scroll-margin-top: 6rem;
@@ -885,7 +981,42 @@
     </div>
   </div>
   <figcaption class="image-caption">GE-NYの患者管理画面イメージ。データはサンプルです。</figcaption>
-</figure><div><span class="editorial-eyebrow">MORE TIME FOR CARE</span><h2>データの確認をもっと簡単に。<br><span class="accent">目の前の患者さんに、もっと集中。</span></h2><p>予約状況、担当患者、治療の進捗。必要な情報を確認しやすくすることで、スタッフ間の共有や院内ミーティングにも活用できます。</p><a class="btn btn-main" href="./features/">すべての機能を見る ↗</a></div></div></section>
+</figure><div><span class="editorial-eyebrow">MORE TIME FOR CARE</span><h2>データの確認をもっと簡単に。<br><span class="accent">目の前の患者さんに、もっと集中。</span></h2><p>予約状況、担当患者、治療の進捗。必要な情報を確認しやすくすることで、スタッフ間の共有や院内ミーティングにも活用できます。</p><a class="btn btn-main" href="./features/">すべての機能を見る ↗</a></div></div>
+  <figure class="wrap management-data-flow" id="data-flow" aria-labelledby="management-data-title">
+    <figcaption>
+      <span class="editorial-eyebrow" lang="en">DATA</span>
+      <h3 class="management-data-title" id="management-data-title">院内のデータを、クラウドで一元管理。</h3>
+    </figcaption>
+    <div class="management-data-grid">
+      <div class="data-source">
+        <h4>院内に散らばる情報</h4>
+        <ul role="list">
+          <li>レセコンデータ</li><li>画像データ</li><li>サブカルテ</li><li>契約書・同意書</li>
+          <li>案内資料</li><li>予約簿データ</li><li>治療計画書</li>
+        </ul>
+        <a href="./features/#compare">レセコンなどの連携条件を見る ↗</a>
+      </div>
+      <svg class="data-arrow" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 16h23m-6-6 6 6-6 6"/></svg>
+      <div class="data-hub">
+        <div class="data-hub-logo" role="img" aria-label="GE-NY">
+          <img src="./assets/ge-ny-mark.png" width="188" height="108" alt="" loading="lazy">
+          <img src="./assets/ge-ny-wordmark.png" width="170" height="48" alt="" loading="lazy">
+        </div>
+      </div>
+      <svg class="data-arrow" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 11h23m-4-4 4 4-4 4M28 22H5m4-4-4 4 4 4"/></svg>
+      <div class="data-shared">
+        <article>
+          <h4>患者さんとの情報共有</h4>
+          <p>検査画像や治療の説明資料、予約情報を患者さんと共有します。</p>
+        </article>
+        <article>
+          <h4>院内での情報共有</h4>
+          <p>予約簿・サブカルテ・診療画像をスタッフ間で確認し、申し送りや診療の準備に活用します。</p>
+        </article>
+      </div>
+    </div>
+  </figure>
+</section>
 
 <section id="more" class="section service-overview" aria-labelledby="service-overview-title">
   <div class="wrap">
