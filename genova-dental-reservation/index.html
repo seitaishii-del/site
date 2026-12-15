@@ -77,22 +77,67 @@
   padding: 1.15rem clamp(0.85rem, 2vw, 1.5rem);
 }
 .plan-strip .pitch {
+  display: grid;
+  min-height: 3.2em;
+  align-content: center;
   margin: 0;
   color: #332519;
   text-align: center;
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
   font-weight: 800;
+  line-height: 1.5;
 }
-.plan-strip ul {
+.plan-strip .plan-concerns {
   flex: 1;
-  margin: 0;
-  padding: 0.85rem 0.85rem 0.85rem 2rem;
+  padding: 0.75rem 0.9rem 1rem;
   border-radius: 0.65rem;
   background: var(--plan-tint);
   color: #332519;
-  font-size: 0.88rem;
-  line-height: 1.75;
 }
-.plan-strip li::marker { color: #87501a; }
+.plan-strip .plan-concerns > p {
+  width: fit-content;
+  margin: 0 auto 0.6rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--plan-accent);
+  border-radius: 999px;
+  background: #fff;
+  color: #332519;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.plan-strip .plan-concerns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+.plan-strip .plan-concerns li {
+  position: relative;
+  padding-left: 1.45em;
+}
+.plan-strip .plan-concerns li + li { margin-top: 0.28rem; }
+.plan-strip .plan-concerns li::before {
+  position: absolute;
+  inset: 0.25em auto auto 0;
+  width: 1em;
+  height: 1em;
+  border-radius: 0.15em;
+  background: var(--plan-accent);
+  content: "";
+}
+.plan-strip .plan-concerns li::after {
+  position: absolute;
+  inset: 0.49em auto auto 0.24em;
+  width: 0.5em;
+  height: 0.29em;
+  transform: rotate(-45deg);
+  border-bottom: 2px solid var(--plan-ink);
+  border-left: 2px solid var(--plan-ink);
+  content: "";
+}
+
 .plan-strip .btn { width: 100%; margin-top: auto; }
 .cta-triple{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border-radius:18px;margin-top:42px}.cta-triple a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:206px;padding:30px 12px;color:#fff;background:#8a6315;transition:filter .3s}.cta-triple a:nth-child(2){background:#8a6315}.cta-triple a:nth-child(3){background:#8a6315}.cta-triple a:hover{filter:brightness(1.1)}.cta-triple .circle{display:grid;place-items:center;width:65px;height:65px;border-radius:50%;background:#fff;color:#8a6315;font-size:28px;margin-bottom:16px}.cta-triple b{font:800 23px var(--brand-font)}.cta-triple small{font-size:12px;font-weight:800;margin-top:6px}.wide-asset{display:block;max-height:340px;object-fit:contain;width:100%;margin:20px auto}.image-caption{font-size:13px!important;color:#614b25!important;margin-top:8px}.swoop{position:relative;overflow:hidden}.swoop:before{content:"";position:absolute;pointer-events:none;left:-80px;top:-120px;width:270px;height:270px;border-radius:50%;border:55px solid #fcf2d455}
 @media(max-width:850px){.editorial-grid{grid-template-columns:1fr;gap:28px}.plan-strip{grid-template-columns:1fr}.issues{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr}}
@@ -885,36 +930,41 @@
   <article class="plan-starter">
     <header><h3>STARTER<span>スターター</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">電話・窓口・Webの予約をまとめる</p>
-      <ul>
-        <li>電話・窓口・Webの予約を同じ予約簿で管理し、診療台ごとの空き枠や来院状況を確認できます。</li>
-        <li>患者さんは診療時間外でも、スマートフォンから空き枠を選んで予約できます。</li>
-        <li>LINE連携を利用すると、予約日時の事前通知や、次回予約がない患者さんへの案内を送れます。</li>
-      </ul>
+      <p class="pitch">患者数を増やす</p>
+      <div class="plan-concerns">
+        <p>こんなお悩みに！</p>
+        <ul role="list">
+          <li>予約の受付と管理をスムーズにしたい</li>
+        </ul>
+      </div>
       <a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a>
     </div>
   </article>
   <article class="plan-standard">
     <header><h3>STANDARD<span>スタンダード</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">スマホで診察券・事前問診</p>
-      <ul>
-        <li>患者さんはアプリで予約内容やお知らせを確認し、家族分の診察券もまとめて管理できます。</li>
-        <li>患者さんは来院前にスマートフォンで問診票に回答でき、受付は来院前に内容を確認できます。</li>
-        <li>医院の診療内容に合わせて、Web問診の質問項目を設定できます。</li>
-      </ul>
+      <p class="pitch">情報がひとつになり、<br>院内も患者体験も変わる</p>
+      <div class="plan-concerns">
+        <p>こんなお悩みに！</p>
+        <ul role="list">
+          <li>情報が散らばっている</li>
+          <li>患者さんへの説明を良くしたい</li>
+        </ul>
+      </div>
       <a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a>
     </div>
   </article>
   <article class="plan-pro">
     <header><h3>PRO<span>プロ</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">診療記録と画像を院内で共有</p>
-      <ul>
-        <li>歯科医師や歯科衛生士が、職種別にサブカルテへ記録できます。</li>
-        <li>歯周組織検査の結果や歯科衛生士の記録をデジタルで管理し、院内で確認できます。</li>
-        <li>口腔内写真やPDFを患者さんごとに整理し、診察券アプリを通じて患者さんと共有できます。</li>
-      </ul>
+      <p class="pitch">患者さん一人ひとりの状態が見え、<br>次の一手が決まる</p>
+      <div class="plan-concerns">
+        <p>こんなお悩みに！</p>
+        <ul role="list">
+          <li>離脱する患者さんを減らしたい</li>
+          <li>担当ごとにフォローしたい</li>
+        </ul>
+      </div>
       <a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a>
     </div>
   </article>
