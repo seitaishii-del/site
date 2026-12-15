@@ -38,17 +38,17 @@
   border: 1px solid var(--plan-accent);
   border-radius: 1.25rem;
 }
-.plan-strip .plan-starter {
+#plans-overview .plan-starter {
   --plan-accent: #efbf32;
   --plan-ink: #352700;
   --plan-tint: #fff7df;
 }
-.plan-strip .plan-standard {
+#plans-overview .plan-standard {
   --plan-accent: #e89420;
   --plan-ink: #392200;
   --plan-tint: #fff2e1;
 }
-.plan-strip .plan-pro {
+#plans-overview .plan-pro {
   --plan-accent: #b83b0a;
   --plan-ink: #fff;
   --plan-tint: #fcece5;
@@ -152,16 +152,13 @@
 .plan-comparison tbody tr:last-child > * { border-bottom: 0; }
 .plan-comparison tbody th { border-right: 1px solid #dce3ea; text-align: left; }
 .plan-comparison thead th:not(:first-child) {
-  color: #fff;
+  background: var(--plan-accent);
+  color: var(--plan-ink);
   font-size: clamp(0.76rem, 2.1vw, 1.3rem);
   overflow-wrap: anywhere;
 }
 .plan-comparison thead small { display: block; font-size: 0.73em; }
-.plan-comparison thead .starter { background: #606f84; }
-.plan-comparison thead .standard { background: #e39a46; color: #34220e; }
-.plan-comparison thead .pro { background: #b91513; }
-.plan-comparison tbody td:nth-child(3) { background: #fcf8ea; }
-.plan-comparison tbody td:nth-child(4) { background: #fcf1f1; }
+.plan-comparison col[class] { background: var(--plan-tint); }
 .plan-comparison td { color: #6b7789; }
 .plan-comparison td.is-included { color: #18834c; font-weight: 800; }
 .plan-comparison-a11y {
@@ -317,16 +314,16 @@
   </div>
 </section>
 
-<section class="editorial" id="plans-overview"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="h2">医院の目的に合わせた、<br><span class="accent">3つのプラン。</span></h2><p class="lead">受付の効率化・メンテナンス継続・治療計画の提案まで。段階に合わせた機能をご紹介します。</p></div>
+<section class="editorial" id="plans-overview"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="h2">医院の目的に合わせた、<br><span class="accent">3つのプラン。</span></h2><p class="lead">予約の受付から来院前の準備、診療記録や画像の共有まで、医院で使いたい機能を比較できます。</p></div>
 <div class="plan-strip">
   <article class="plan-starter">
     <header><h3>STARTER<span>スターター</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">受付業務の効率化</p>
+      <p class="pitch">電話・窓口・Webの予約をまとめる</p>
       <ul>
-        <li>Web予約</li>
-        <li>キャンセル時の自動メール</li>
-        <li>予約しやすい仕組み</li>
+        <li>電話・窓口・Webの予約を同じ予約簿で管理し、診療台ごとの空き枠や来院状況を確認できます。</li>
+        <li>患者さんは診療時間外でも、スマートフォンから空き枠を選んで予約できます。</li>
+        <li>LINE連携を利用すると、予約日時の事前通知や、次回予約がない患者さんへの案内を送れます。</li>
       </ul>
       <a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a>
     </div>
@@ -334,11 +331,11 @@
   <article class="plan-standard">
     <header><h3>STANDARD<span>スタンダード</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">継続来院の支援</p>
+      <p class="pitch">スマホで診察券・事前問診</p>
       <ul>
-        <li>離脱ポイント別の状況把握</li>
-        <li>担当患者リスト</li>
-        <li>患者情報を活かした管理</li>
+        <li>患者さんはアプリで予約内容やお知らせを確認し、家族分の診察券もまとめて管理できます。</li>
+        <li>患者さんは来院前にスマートフォンで問診票に回答でき、受付は来院前に内容を確認できます。</li>
+        <li>医院の診療内容に合わせて、Web問診の質問項目を設定できます。</li>
       </ul>
       <a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a>
     </div>
@@ -346,23 +343,29 @@
   <article class="plan-pro">
     <header><h3>PRO<span>プロ</span></h3></header>
     <div class="plan-body">
-      <p class="pitch">治療提案の充実</p>
+      <p class="pitch">診療記録と画像を院内で共有</p>
       <ul>
-        <li>治療計画書の作成支援</li>
-        <li>提案管理・レビュー</li>
-        <li>治療進捗の可視化</li>
+        <li>歯科医師や歯科衛生士が、職種別にサブカルテへ記録できます。</li>
+        <li>歯周組織検査の結果や歯科衛生士の記録をデジタルで管理し、院内で確認できます。</li>
+        <li>口腔内写真やPDFを患者さんごとに整理し、診察券アプリを通じて患者さんと共有できます。</li>
       </ul>
       <a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a>
     </div>
   </article>
 </div>
 <table class="plan-comparison" aria-label="プラン別の対応機能">
+  <colgroup>
+    <col>
+    <col class="plan-starter">
+    <col class="plan-standard">
+    <col class="plan-pro">
+  </colgroup>
   <thead>
     <tr>
       <th scope="col"><span class="plan-comparison-a11y">機能</span></th>
-      <th scope="col" class="starter">スターター<small lang="en">STARTER</small></th>
-      <th scope="col" class="standard">スタンダード<small lang="en">STANDARD</small></th>
-      <th scope="col" class="pro">プロ<small lang="en">PRO</small></th>
+      <th scope="col" class="plan-starter">スターター<small lang="en">STARTER</small></th>
+      <th scope="col" class="plan-standard">スタンダード<small lang="en">STANDARD</small></th>
+      <th scope="col" class="plan-pro">プロ<small lang="en">PRO</small></th>
     </tr>
   </thead>
   <tbody>
@@ -403,7 +406,7 @@
       <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
     </tr>
   </tbody>
-</table><p class="note" style="margin-top:15px">プランは構成案です。GE-NYでの提供範囲・機能区分・料金は確認中です。</p></div></section>
+</table><p class="note" style="margin-top:15px">比較表はGE-NYのプラン構成案です。各機能の提供範囲・オプション・料金は確認中です。LINE連携には医院のLINE公式アカウントが必要です。</p></div></section>
 
 <section id="flow" class="section flow"><div class="wrap"><div class="center"><span class="eyebrow">GET STARTED</span><h2 class="h2">導入まで、<span class="accent">シンプルに。</span></h2><p class="lead">医院の運用状況を伺い、必要な機能・導入方法をご案内します。</p></div><div class="steps"><div class="step"><b>01</b><h3>お問い合わせ</h3><p>まずは医院の課題や、ご検討中の内容をお聞かせください。</p></div><div class="step"><b>02</b><h3>ご案内・デモ</h3><p>機能や実際の操作イメージ、運用条件をご紹介します。</p></div><div class="step"><b>03</b><h3>設定・運用開始</h3><p>設定や院内の運用方法を確認し、スムーズな導入を目指します。</p></div></div></div></section>
 
