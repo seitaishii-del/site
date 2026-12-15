@@ -403,9 +403,8 @@
   aspect-ratio: 1.58;
   padding: 1.5% 1.5% 5%;
   border-radius: 5% / 7%;
-  background: linear-gradient(165deg, #333, #141414 69%, #c9c9c7 70%, #f2efea 93%, #aaa);
+  background: linear-gradient(to bottom, #333 0%, #141414 76%, #c9c9c7 76%, #f2efea 93%, #aaa 100%);
   box-shadow: 1rem 1.3rem 2.5rem #523e2742;
-  transform: rotate(-5deg);
 }
 .hero-device-stage .monitor-screen {
   position: relative;
@@ -442,14 +441,13 @@
 .hero-device-stage .device-laptop {
   position: absolute;
   z-index: 2;
-  inset: 49% auto auto 8%;
-  width: 57%;
-  transform: rotate(6deg);
+  inset: 49% auto auto 7%;
+  width: 62%;
   filter: drop-shadow(0.6rem 1.1rem 1rem #34281955);
 }
 .hero-device-stage .laptop-screen {
   position: relative;
-  aspect-ratio: 1685 / 942;
+  aspect-ratio: 1263 / 739;
   overflow: hidden;
   border: clamp(3px, 0.62vw, 8px) solid #292929;
   border-radius: 5% / 8%;
@@ -767,7 +765,7 @@
       </div>
       <div class="device-laptop" aria-hidden="true">
         <div class="laptop-screen">
-          <img src="./assets/ge-ny-reservation-screen.png" width="1685" height="942" alt="" decoding="async">
+          <img src="./assets/ge-ny-reservation-screen.png?v=a144813" width="1263" height="739" alt="" decoding="async">
         </div>
       </div>
     </figure>
