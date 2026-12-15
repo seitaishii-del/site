@@ -1,4 +1,5 @@
 :root {
+  --brand-font: "Outfit", "Noto Sans JP", sans-serif;
   --brand-yellow: #ffbf00;
   --brand-yellow-hover: #f2b500;
   --brand-highlight: #ffe58b;
@@ -223,7 +224,7 @@ html {
 .ge-ny-logo small {
   display: block;
   margin-top: 0.2rem;
-  font: 500 clamp(0.61rem, 1.1vw, 0.72rem)/1 Arial, sans-serif;
+  font: 500 clamp(0.61rem, 1.1vw, 0.72rem)/1 var(--brand-font);
   white-space: nowrap;
 }
 
@@ -238,7 +239,7 @@ html {
 
 .reference-benefits,
 .reference-story {
-  font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+
   letter-spacing: 0.04em;
 }
 
@@ -264,7 +265,7 @@ html {
 
 :is(.reference-benefits, .reference-story) .eyebrow {
   color: var(--brand-gold);
-  font: 700 0.75rem/1.5 Arial, sans-serif;
+  font: 700 0.75rem/1.5 var(--brand-font);
   letter-spacing: 0.16em;
 }
 
@@ -322,7 +323,7 @@ html {
 }
 
 .reference-story h2 {
-  font-weight: 500;
+  font-weight: 900;
   font-size: clamp(1.75rem, 1.35rem + 1vw, 2.25rem);
 }
 
@@ -405,7 +406,7 @@ html {
 .reference-story .story-copy h3 {
   margin: 0 0 1.3rem;
   font-size: clamp(1.45rem, 1.1rem + 0.85vw, 1.85rem);
-  font-weight: 500;
+  font-weight: 800;
   line-height: 1.6;
 }
 
