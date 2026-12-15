@@ -25,8 +25,77 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style>
-.editorial{padding:100px 0;background:white}.editorial.tint{background:#fefdf8}.editorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.editorial h2{font-size:clamp(29px,3.6vw,46px);letter-spacing:-.06em;line-height:1.5;margin:13px 0 20px}.editorial p{font-size:14px;line-height:2;color:#8a6315}.editorial-asset{width:100%;max-height:350px;object-fit:contain}.editorial-photo{width:100%;height:330px;object-fit:cover;border-radius:22px;box-shadow:0 18px 45px #8a63151f}.editorial-box{padding:30px;border-radius:22px;background:linear-gradient(125deg,#fefbf3,#fefdf8);border:1px solid #fcf2d6}.editorial-eyebrow{font:800 12px Outfit;letter-spacing:.14em;color:#8a6315}.process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:45px}.process .step-v{border:1px solid #fcf3d8;border-radius:18px;padding:28px;background:#fff}.process b{font:800 42px Outfit;color:#f1dea3}.process h3{font-size:18px;margin:9px 0}.process p{font-size:12px}.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}.issue{background:#fff;border:1px solid #fcf3d9;border-radius:17px;padding:26px;text-align:center;transition:transform .3s}.issue:hover{transform:translateY(-6px)}.issue .symbol{width:67px;height:67px;margin:19px auto;background:#fefaed;border-radius:18px;color:#8a6315;font-size:31px;font-weight:800;display:grid;place-items:center}.issue .tag{border-radius:100px;background:#fefbf3;padding:6px 13px;color:#8a6315;font-size:11px;font-weight:800}.issue strong{display:block;font-size:13px;line-height:1.8;margin:16px 0}.issue a{color:#8a6315;font-size:11px;font-weight:800}.plan-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:46px;border:1px solid #fcf2d5;border-radius:22px;overflow:hidden;box-shadow:0 23px 53px #8a631515}.plan-strip article{padding:28px 25px;display:flex;flex-direction:column;align-items:center;background:white;border-right:1px solid #fcf4db;transition:background .3s}.plan-strip article:hover{background:#fefdf8}.plan-strip article:last-child{border-right:0}.plan-strip img{width:100%;height:178px;object-fit:contain;filter:hue-rotate(164deg) saturate(.65)}.plan-strip h3{font:800 27px Outfit;margin:18px 0 4px;color:#8a6315}.plan-strip h4{margin:0;font-size:14px}.plan-strip .pitch{border-radius:30px;background:#fefbf3;color:#8a6315;font-size:11px;font-weight:800;padding:7px 14px;margin-top:17px}.plan-strip ul{text-align:left;font-size:12px;line-height:2.1;color:#8a6315;padding-left:22px;min-height:100px}.plan-strip .btn{width:100%;margin-top:auto}.cta-triple{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border-radius:18px;margin-top:42px}.cta-triple a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:206px;padding:30px 12px;color:#fff;background:#8a6315;transition:filter .3s}.cta-triple a:nth-child(2){background:#8a6315}.cta-triple a:nth-child(3){background:#8a6315}.cta-triple a:hover{filter:brightness(1.1)}.cta-triple .circle{display:grid;place-items:center;width:65px;height:65px;border-radius:50%;background:#fff;color:#8a6315;font-size:28px;margin-bottom:16px}.cta-triple b{font:800 23px Outfit}.cta-triple small{font-size:12px;font-weight:800;margin-top:6px}.wide-asset{display:block;max-height:340px;object-fit:contain;width:100%;margin:20px auto}.image-caption{font-size:11px!important;color:#a68730!important;margin-top:8px}.swoop{position:relative;overflow:hidden}.swoop:before{content:"";position:absolute;pointer-events:none;left:-80px;top:-120px;width:270px;height:270px;border-radius:50%;border:55px solid #fcf2d455}
-@media(max-width:850px){.editorial-grid{grid-template-columns:1fr;gap:28px}.plan-strip{grid-template-columns:1fr}.plan-strip article{border-right:0;border-bottom:1px solid #fcf4db}.issues{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr}}
+.editorial{padding:100px 0;background:white}.editorial.tint{background:#fefdf8}.editorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.editorial h2{font-size:clamp(29px,3.6vw,46px);letter-spacing:-.06em;line-height:1.5;margin:13px 0 20px}.editorial p{font-size:14px;line-height:2;color:#8a6315}.editorial-asset{width:100%;max-height:350px;object-fit:contain}.editorial-photo{width:100%;height:330px;object-fit:cover;border-radius:22px;box-shadow:0 18px 45px #8a63151f}.editorial-box{padding:30px;border-radius:22px;background:linear-gradient(125deg,#fefbf3,#fefdf8);border:1px solid #fcf2d6}.editorial-eyebrow{font:800 12px Outfit;letter-spacing:.14em;color:#8a6315}.process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:45px}.process .step-v{border:1px solid #fcf3d8;border-radius:18px;padding:28px;background:#fff}.process b{font:800 42px Outfit;color:#f1dea3}.process h3{font-size:18px;margin:9px 0}.process p{font-size:12px}.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}.issue{background:#fff;border:1px solid #fcf3d9;border-radius:17px;padding:26px;text-align:center;transition:transform .3s}.issue:hover{transform:translateY(-6px)}.issue .symbol{width:67px;height:67px;margin:19px auto;background:#fefaed;border-radius:18px;color:#8a6315;font-size:31px;font-weight:800;display:grid;place-items:center}.issue .tag{border-radius:100px;background:#fefbf3;padding:6px 13px;color:#8a6315;font-size:11px;font-weight:800}.issue strong{display:block;font-size:13px;line-height:1.8;margin:16px 0}.issue a{color:#8a6315;font-size:11px;font-weight:800}.plan-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.plan-strip article {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--plan-accent);
+  border-radius: 1.25rem;
+}
+.plan-strip .plan-starter {
+  --plan-accent: #efbf32;
+  --plan-ink: #352700;
+  --plan-tint: #fff7df;
+}
+.plan-strip .plan-standard {
+  --plan-accent: #e89420;
+  --plan-ink: #392200;
+  --plan-tint: #fff2e1;
+}
+.plan-strip .plan-pro {
+  --plan-accent: #b83b0a;
+  --plan-ink: #fff;
+  --plan-tint: #fcece5;
+}
+.plan-strip header {
+  padding: 1.15rem 0.75rem;
+  border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
+  background: var(--plan-accent);
+  color: var(--plan-ink);
+  text-align: center;
+}
+.plan-strip h3 {
+  margin: 0;
+  font: 800 clamp(1.35rem, 2.35vw, 1.75rem) Outfit, sans-serif;
+}
+.plan-strip h3 span {
+  display: block;
+  margin-top: 0.25rem;
+  font: 700 0.83rem "Noto Sans JP", sans-serif;
+}
+.plan-strip .plan-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem clamp(0.85rem, 2vw, 1.5rem);
+}
+.plan-strip .pitch {
+  margin: 0;
+  color: #332519;
+  text-align: center;
+  font-weight: 800;
+}
+.plan-strip ul {
+  flex: 1;
+  margin: 0;
+  padding: 0.85rem 0.85rem 0.85rem 2rem;
+  border-radius: 0.65rem;
+  background: var(--plan-tint);
+  color: #332519;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+.plan-strip li::marker { color: #87501a; }
+.plan-strip .btn { width: 100%; margin-top: auto; }
+.cta-triple{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border-radius:18px;margin-top:42px}.cta-triple a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:206px;padding:30px 12px;color:#fff;background:#8a6315;transition:filter .3s}.cta-triple a:nth-child(2){background:#8a6315}.cta-triple a:nth-child(3){background:#8a6315}.cta-triple a:hover{filter:brightness(1.1)}.cta-triple .circle{display:grid;place-items:center;width:65px;height:65px;border-radius:50%;background:#fff;color:#8a6315;font-size:28px;margin-bottom:16px}.cta-triple b{font:800 23px Outfit}.cta-triple small{font-size:12px;font-weight:800;margin-top:6px}.wide-asset{display:block;max-height:340px;object-fit:contain;width:100%;margin:20px auto}.image-caption{font-size:11px!important;color:#a68730!important;margin-top:8px}.swoop{position:relative;overflow:hidden}.swoop:before{content:"";position:absolute;pointer-events:none;left:-80px;top:-120px;width:270px;height:270px;border-radius:50%;border:55px solid #fcf2d455}
+@media(max-width:850px){.editorial-grid{grid-template-columns:1fr;gap:28px}.plan-strip{grid-template-columns:1fr}.issues{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr}}
 @media(max-width:600px){.editorial{padding:68px 0}.editorial-photo{height:250px}.issues{gap:11px}.issue{padding:18px 10px}.issue strong{font-size:11px}.cta-triple a{min-height:145px;padding:20px 8px}.cta-triple .circle{width:48px;height:48px;font-size:23px}.cta-triple b{font-size:16px}.cta-triple small{font-size:9px}}
 </style><style>.hero-tooth-3d{position:absolute!important;z-index:1;right:-3%;top:-8%;width:100px!important;height:126px!important;object-fit:contain!important;transform:rotate(17deg);filter:drop-shadow(0 12px 15px #8a63154a);animation:toothFloat 6s ease-in-out infinite alternate}@keyframes toothFloat{to{transform:translateY(-15px) rotate(9deg)}}@media(max-width:600px){.hero-tooth-3d{width:65px!important;height:83px!important;right:1%;top:0}}@media(prefers-reduced-motion:reduce){.hero-tooth-3d{animation:none}}</style><style>
 /* Local uploaded imagery release 20261110-1730 */
@@ -231,6 +300,44 @@
 </section>
 
 <section class="editorial" id="plans-overview"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="h2">医院の目的に合わせた、<br><span class="accent">3つのプラン。</span></h2><p class="lead">受付の効率化・メンテナンス継続・治療計画の提案まで。段階に合わせた機能をご紹介します。</p></div>
+<div class="plan-strip">
+  <article class="plan-starter">
+    <header><h3>STARTER<span>スターター</span></h3></header>
+    <div class="plan-body">
+      <p class="pitch">受付業務の効率化</p>
+      <ul>
+        <li>Web予約</li>
+        <li>キャンセル時の自動メール</li>
+        <li>予約しやすい仕組み</li>
+      </ul>
+      <a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a>
+    </div>
+  </article>
+  <article class="plan-standard">
+    <header><h3>STANDARD<span>スタンダード</span></h3></header>
+    <div class="plan-body">
+      <p class="pitch">継続来院の支援</p>
+      <ul>
+        <li>離脱ポイント別の状況把握</li>
+        <li>担当患者リスト</li>
+        <li>患者情報を活かした管理</li>
+      </ul>
+      <a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a>
+    </div>
+  </article>
+  <article class="plan-pro">
+    <header><h3>PRO<span>プロ</span></h3></header>
+    <div class="plan-body">
+      <p class="pitch">治療提案の充実</p>
+      <ul>
+        <li>治療計画書の作成支援</li>
+        <li>提案管理・レビュー</li>
+        <li>治療進捗の可視化</li>
+      </ul>
+      <a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a>
+    </div>
+  </article>
+</div>
 <table class="plan-comparison" aria-label="プラン別の対応機能">
   <thead>
     <tr>
@@ -278,8 +385,7 @@
       <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
     </tr>
   </tbody>
-</table>
-<div class="plan-strip"><article><img src="https://genie-dc.com/img/starter/illust-img.webp" loading="lazy" alt="スターターを表すイラスト" onerror="this.style.display='none'"><h3>STARTER</h3><h4>スターター</h4><span class="pitch">受付業務の効率化</span><ul><li>Web予約</li><li>キャンセル時の自動メール</li><li>予約しやすい仕組み</li></ul><a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/standard/illust-img.webp" loading="lazy" alt="スタンダードを表すイラスト" onerror="this.style.display='none'"><h3>STANDARD</h3><h4>スタンダード</h4><span class="pitch">継続来院の支援</span><ul><li>離脱ポイント別の状況把握</li><li>担当患者リスト</li><li>患者情報を活かした管理</li></ul><a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/pro/illust-img.webp" loading="lazy" alt="プロを表すイラスト" onerror="this.style.display='none'"><h3>PRO</h3><h4>プロ</h4><span class="pitch">治療提案の充実</span><ul><li>治療計画書の作成支援</li><li>提案管理・レビュー</li><li>治療進捗の可視化</li></ul><a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a></article></div><p class="note" style="margin-top:15px">プランは構成案です。GE-NYでの提供範囲・機能区分・料金は確認中です。</p></div></section>
+</table><p class="note" style="margin-top:15px">プランは構成案です。GE-NYでの提供範囲・機能区分・料金は確認中です。</p></div></section>
 
 <section id="flow" class="section flow"><div class="wrap"><div class="center"><span class="eyebrow">GET STARTED</span><h2 class="h2">導入まで、<span class="accent">シンプルに。</span></h2><p class="lead">医院の運用状況を伺い、必要な機能・導入方法をご案内します。</p></div><div class="steps"><div class="step"><b>01</b><h3>お問い合わせ</h3><p>まずは医院の課題や、ご検討中の内容をお聞かせください。</p></div><div class="step"><b>02</b><h3>ご案内・デモ</h3><p>機能や実際の操作イメージ、運用条件をご紹介します。</p></div><div class="step"><b>03</b><h3>設定・運用開始</h3><p>設定や院内の運用方法を確認し、スムーズな導入を目指します。</p></div></div></div></section>
 
