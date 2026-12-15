@@ -107,6 +107,24 @@
 </style><link rel="stylesheet" href="./theme.css?v=stack">
 <link rel="stylesheet" href="./sections.css">
 <style>
+.yellow-hero .hero-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  margin-top: 1.6rem;
+}
+.yellow-hero .genie-action {
+  gap: 0.5rem;
+  padding-inline: 0.85rem;
+}
+.yellow-hero .genie-action strong { font-size: 0.95rem; }
+.yellow-hero .genie-action i { flex-basis: 1.75rem; height: 1.75rem; }
+.yellow-hero .genie-action.secondary {
+  border-color: #ddd5bf;
+  background: #fff;
+  color: var(--brand-ink);
+}
+.yellow-hero .genie-action.secondary i { background: #24242412; }
+.yellow-hero .genie-action:hover { box-shadow: 0 0 0 2px #8a63154d; }
+.yellow-hero .genie-action:focus-visible { outline: 2px solid #6b4c08; outline-offset: 3px; }
 #contact .genie-action.secondary {
   border-color: #fff;
   background: #fff;
@@ -168,10 +186,10 @@
       <p class="yellow-hero-kicker"><span aria-hidden="true">＋</span><span>歯科医院の予約から<br>通い続けやすい医院づくりへ</span></p>
       <h1 id="hero-title">スタッフのゆとりが<br>患者さんの安心に<br><em>医院の成長に</em></h1>
       <p class="yellow-hero-description">予約・受付・継続来院を、ひとつながりに。<br>歯科医院向けの予約・患者管理クラウド。</p>
-      <a class="btn btn-main yellow-hero-cta" href="#contact">
-        <span><small>まずは、貴院の課題から</small>導入について相談する</span>
-        <span class="yellow-hero-arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="genie-actions hero-actions">
+        <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
+        <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ・相談はこちら</strong><i aria-hidden="true">↗</i></a>
+      </div>
     </div>
     <figure class="yellow-hero-visual">
       <img src="./assets/journey-clinic.png" alt="自然光が差し込む歯科診療室のイメージ" fetchpriority="high">
