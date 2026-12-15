@@ -37,6 +37,56 @@
 @media(max-width:600px){.feature-visual img[src$="clinic-room-actual.webp"],.feature-visual img[src$="dental-model-actual.webp"]{height:265px}}
 </style><link rel="stylesheet" href="./theme.css?v=stack">
 <link rel="stylesheet" href="./sections.css">
+<style>
+#contact .genie-action.secondary {
+  border-color: #fff;
+  background: #fff;
+  color: var(--brand-ink);
+}
+#contact .genie-action.secondary i { background: #24242412; }
+#contact .genie-action:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.plan-comparison {
+  width: 100%;
+  table-layout: fixed;
+  margin: 1.75rem 0 2rem;
+  border: 1px solid #dce3ea;
+  border-radius: 0.8rem;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #243249;
+  font-size: clamp(0.72rem, 2vw, 1rem);
+}
+.plan-comparison th, .plan-comparison td {
+  padding: clamp(0.65rem, 1.6vw, 1.1rem) clamp(0.2rem, 1.5vw, 1rem);
+  border-bottom: 1px solid #e6ebf0;
+  text-align: center;
+}
+.plan-comparison tbody tr:last-child > * { border-bottom: 0; }
+.plan-comparison tbody th { border-right: 1px solid #dce3ea; text-align: left; }
+.plan-comparison thead th:not(:first-child) {
+  color: #fff;
+  font-size: clamp(0.76rem, 2.1vw, 1.3rem);
+  overflow-wrap: anywhere;
+}
+.plan-comparison thead small { display: block; font-size: 0.73em; }
+.plan-comparison thead .starter { background: #606f84; }
+.plan-comparison thead .standard { background: #e39a46; color: #34220e; }
+.plan-comparison thead .pro { background: #b91513; }
+.plan-comparison tbody td:nth-child(3) { background: #fcf8ea; }
+.plan-comparison tbody td:nth-child(4) { background: #fcf1f1; }
+.plan-comparison td { color: #6b7789; }
+.plan-comparison td.is-included { color: #18834c; font-weight: 800; }
+.plan-comparison-a11y {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+</style>
 <link rel="icon" type="image/png" href="./assets/ge-ny-mark.png">
 <script src="./story.js?v=stack" defer></script>
 </head>
@@ -180,7 +230,56 @@
   </div>
 </section>
 
-<section class="editorial" id="plans-overview"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="h2">医院の目的に合わせた、<br><span class="accent">3つのプラン。</span></h2><p class="lead">受付の効率化・メンテナンス継続・治療計画の提案まで。段階に合わせた機能をご紹介します。</p></div><div class="plan-strip"><article><img src="https://genie-dc.com/img/starter/illust-img.webp" loading="lazy" alt="スターターを表すイラスト" onerror="this.style.display='none'"><h3>STARTER</h3><h4>スターター</h4><span class="pitch">受付業務の効率化</span><ul><li>Web予約</li><li>キャンセル時の自動メール</li><li>予約しやすい仕組み</li></ul><a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/standard/illust-img.webp" loading="lazy" alt="スタンダードを表すイラスト" onerror="this.style.display='none'"><h3>STANDARD</h3><h4>スタンダード</h4><span class="pitch">継続来院の支援</span><ul><li>離脱ポイント別の状況把握</li><li>担当患者リスト</li><li>患者情報を活かした管理</li></ul><a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/pro/illust-img.webp" loading="lazy" alt="プロを表すイラスト" onerror="this.style.display='none'"><h3>PRO</h3><h4>プロ</h4><span class="pitch">治療提案の充実</span><ul><li>治療計画書の作成支援</li><li>提案管理・レビュー</li><li>治療進捗の可視化</li></ul><a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a></article></div><p class="note" style="margin-top:15px">プランは構成案です。GE-NYでの提供範囲・機能区分・料金は確認中です。</p></div></section>
+<section class="editorial" id="plans-overview"><div class="wrap"><div class="center"><span class="eyebrow">PLAN LINEUP</span><h2 class="h2">医院の目的に合わせた、<br><span class="accent">3つのプラン。</span></h2><p class="lead">受付の効率化・メンテナンス継続・治療計画の提案まで。段階に合わせた機能をご紹介します。</p></div>
+<table class="plan-comparison" aria-label="プラン別の対応機能">
+  <thead>
+    <tr>
+      <th scope="col"><span class="plan-comparison-a11y">機能</span></th>
+      <th scope="col" class="starter">スターター<small lang="en">STARTER</small></th>
+      <th scope="col" class="standard">スタンダード<small lang="en">STANDARD</small></th>
+      <th scope="col" class="pro">プロ<small lang="en">PRO</small></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">予約簿</th>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+    <tr>
+      <th scope="row">LINE連携</th>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+    <tr>
+      <th scope="row">診察券アプリ</th>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+    <tr>
+      <th scope="row">WEB問診</th>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+    <tr>
+      <th scope="row">サブカルテ</th>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+    <tr>
+      <th scope="row">画像管理</th>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td><span aria-hidden="true">—</span><span class="plan-comparison-a11y">対象外</span></td>
+      <td class="is-included"><span aria-hidden="true">○</span><span class="plan-comparison-a11y">対象</span></td>
+    </tr>
+  </tbody>
+</table>
+<div class="plan-strip"><article><img src="https://genie-dc.com/img/starter/illust-img.webp" loading="lazy" alt="スターターを表すイラスト" onerror="this.style.display='none'"><h3>STARTER</h3><h4>スターター</h4><span class="pitch">受付業務の効率化</span><ul><li>Web予約</li><li>キャンセル時の自動メール</li><li>予約しやすい仕組み</li></ul><a class="btn btn-main" href="./features/#starter">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/standard/illust-img.webp" loading="lazy" alt="スタンダードを表すイラスト" onerror="this.style.display='none'"><h3>STANDARD</h3><h4>スタンダード</h4><span class="pitch">継続来院の支援</span><ul><li>離脱ポイント別の状況把握</li><li>担当患者リスト</li><li>患者情報を活かした管理</li></ul><a class="btn btn-main" href="./features/#standard">機能の詳細を見る ↗</a></article><article><img src="https://genie-dc.com/img/pro/illust-img.webp" loading="lazy" alt="プロを表すイラスト" onerror="this.style.display='none'"><h3>PRO</h3><h4>プロ</h4><span class="pitch">治療提案の充実</span><ul><li>治療計画書の作成支援</li><li>提案管理・レビュー</li><li>治療進捗の可視化</li></ul><a class="btn btn-main" href="./features/#pro">機能の詳細を見る ↗</a></article></div><p class="note" style="margin-top:15px">プランは構成案です。GE-NYでの提供範囲・機能区分・料金は確認中です。</p></div></section>
 
 <section id="flow" class="section flow"><div class="wrap"><div class="center"><span class="eyebrow">GET STARTED</span><h2 class="h2">導入まで、<span class="accent">シンプルに。</span></h2><p class="lead">医院の運用状況を伺い、必要な機能・導入方法をご案内します。</p></div><div class="steps"><div class="step"><b>01</b><h3>お問い合わせ</h3><p>まずは医院の課題や、ご検討中の内容をお聞かせください。</p></div><div class="step"><b>02</b><h3>ご案内・デモ</h3><p>機能や実際の操作イメージ、運用条件をご紹介します。</p></div><div class="step"><b>03</b><h3>設定・運用開始</h3><p>設定や院内の運用方法を確認し、スムーズな導入を目指します。</p></div></div></div></section>
 
@@ -197,13 +296,12 @@
 <div class="genie-orbit"></div><div class="genie-screen"><div class="genie-screen-head"><span class="genie-screen-mark"><img class="ge-ny-mark" src="assets/ge-ny-mark.png" alt="" width="188" height="108"></span><span>医院の予約一覧</span><i></i><i></i></div><div class="genie-screen-body"><div class="genie-screen-top"><b>予約カレンダー</b><span>日表示</span></div><div class="genie-week"><span>月</span><span>火</span><span class="is-day">水</span><span>木</span><span>金</span></div><div class="genie-table"><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span></div></div></div>
 <div class="genie-phone"><div class="genie-phone-notch"></div><span>WEB予約</span><b>来院日時を選ぶ</b><div><i>10:00</i><i>11:30</i><i>14:00</i><i>15:30</i></div><small>日時を確認</small></div><span class="genie-visual-caption">画面イメージ</span>
 </div>
-<div class="genie-actions"><button type="button" class="genie-action primary" data-open-consult><span><small>CONTACT</small><strong>導入について相談する</strong></span><i aria-hidden="true">↗</i></button><a class="genie-action secondary" href="#flow"><span><small>GUIDE</small><strong>導入までの流れを見る</strong></span><i aria-hidden="true">↑</i></a></div><p class="genie-contact-note">導入相談の受付窓口は準備中です。</p>
+<div class="genie-actions">
+  <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
+  <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
+</div>
+<p class="genie-contact-note">GENOVAのサービス窓口で、お問い合わせ内容に「GE-NYの資料請求」または「GE-NYの導入相談」とご記入ください。</p>
 </div></section>
-<dialog class="genie-consult-dialog" id="consult-dialog" aria-labelledby="consult-dialog-title">
-  <h2 id="consult-dialog-title">導入についてのご相談</h2>
-  <p>GE-NYの導入相談窓口は準備中です。</p>
-  <form method="dialog"><button class="btn btn-main">閉じる</button></form>
-</dialog>
 
 </main>
 <footer class="foot"><div class="wrap"><div><a class="ge-ny-logo" href="#top" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="./assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="./assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><small>© GENOVA / Design prototype.</small></div><div>※本ページはデザイン確認用です。<br>参考元サービスの導入実績・医院インタビューは掲載していません。</div></div></footer><div class="sticky"><a href="#features" class="btn btn-alt">機能を見る</a><a href="#contact" class="btn btn-main">導入について相談する</a></div>
