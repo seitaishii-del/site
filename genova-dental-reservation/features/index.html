@@ -63,20 +63,143 @@
 .feature-catalog .feature-items h4 { margin: 0 0 0.35rem; color: #282218; font-size: 1rem; }
 .feature-catalog .feature-items p { margin: 0; color: #4c4235; font-size: 0.88rem; line-height: 1.75; }
 .feature-catalog .feature-plan-link { display: inline-block; margin-top: 1.35rem; }
+.feature-icon-library { position: absolute; pointer-events: none; }
+.feature-icon, .feature-jump-arrow {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.feature-intro { padding: 1.5rem 0 clamp(2rem, 5vw, 4.25rem); background: #fff; }
+.feature-breadcrumb {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+  color: #645643;
+  font-size: 0.78rem;
+}
+.feature-breadcrumb a { text-decoration: underline; text-underline-offset: 0.18em; }
+.feature-intro-title { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.6rem); }
+.feature-intro-title .feature-icon {
+  width: clamp(3.5rem, 8vw, 5.6rem);
+  height: auto;
+  padding: 0.65rem;
+  border: 1px solid #eed998;
+  border-radius: 1.1rem;
+  background: #fff6d8;
+  color: #785112;
+}
+.feature-intro-label {
+  display: block;
+  color: #876018;
+  font: 800 clamp(2.1rem, 5.7vw, 4.4rem)/1 Outfit, sans-serif;
+}
+.feature-intro h1 {
+  margin: 0.5rem 0 0;
+  color: #2c2519;
+  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+}
+.feature-jump { padding: clamp(2rem, 5vw, 4.3rem) 0; background: #fbf5e6; }
+.feature-jump h2 { margin: 0; color: #2c2519; text-align: center; font-size: clamp(1.3rem, 2.45vw, 1.85rem); }
+.feature-jump p { margin: 0.55rem 0 0; color: #4c4235; text-align: center; font-size: 0.92rem; }
+.feature-jump .feature-jump-note { color: #685638; font-size: 0.8rem; }
+.feature-jump ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.45rem, 1.3vw, 0.9rem);
+  padding: 0;
+  margin: 1.45rem 0 0;
+  list-style: none;
+}
+.feature-jump li a {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.3rem, 1vw, 0.7rem);
+  height: 100%;
+  min-height: 4.1rem;
+  padding: clamp(0.45rem, 1.15vw, 0.9rem);
+  border: 1px solid #eadcb7;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #3c2b12;
+  font-size: clamp(0.77rem, 1.24vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.feature-jump li a:hover { border-color: #99702a; background: #fffbf0; }
+.feature-jump li a:focus-visible { outline: 2px solid #785112; outline-offset: 2px; }
+.feature-jump li a span { min-width: 0; overflow-wrap: anywhere; }
+.feature-jump .feature-icon { width: clamp(1.2rem, 2.5vw, 1.6rem); height: auto; color: #785112; }
+.feature-jump-arrow { width: 0.8rem; height: auto; margin-left: auto; color: #785112; }
+@media (min-width: 52rem) { .feature-jump ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.feature-catalog .feature-items article { scroll-margin-top: 7rem; background: #fff; }
+.feature-catalog .feature-items article:target { outline: 2px solid #a97422; outline-offset: 3px; }
+.feature-catalog .feature-items .feature-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.65rem;
+  padding: 0.65rem;
+  border-radius: 0.75rem;
+  background: #fff3ce;
+  color: #785112;
+}
 </style>
 </head><body>
 <header class="header"><div class="wrap"><a class="ge-ny-logo" href="../" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><nav class="links"><a href="../">TOP</a><a href="#plans">機能一覧</a><a href="#compare">連携条件</a><a class="btn" href="#contact">導入について相談する</a></nav></div></header>
 
 <main class="service-detail">
-  <section class="hero service-detail-hero" aria-labelledby="service-title">
+  <svg class="feature-icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="feature-icon-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h3v3H8zM14 8h2M14 11h2M8 15h8M8 18h5"/></symbol>
+    <symbol id="feature-icon-web-booking" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="feature-icon-web-intake" viewBox="0 0 24 24"><path d="M9 4H7a2 2 0 0 0-2 2v14h14V6a2 2 0 0 0-2-2h-2M8 11h8m-8 4h8m-8 3h5"/><rect x="9" y="2" width="6" height="5" rx="1.5"/></symbol>
+    <symbol id="feature-icon-line-reminder" viewBox="0 0 24 24"><path d="M20 16H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2ZM7 9h10m-10 3h7"/></symbol>
+    <symbol id="feature-icon-patient-followup" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16l4-5 4 2 4-6"/><circle cx="20" cy="7" r="1"/></symbol>
+    <symbol id="feature-icon-patient-app" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 8h6m-6 4h6m-4 6h2"/></symbol>
+    <symbol id="feature-icon-clinical-records" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M12 10v5m-2.5-2.5h5M8 18h8"/></symbol>
+    <symbol id="feature-icon-image-files" viewBox="0 0 24 24"><rect x="3" y="4" width="17" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 5 5M8 21h13"/><circle cx="15" cy="8" r="1"/></symbol>
+    <symbol id="feature-icon-treatment-plan" viewBox="0 0 24 24"><path d="M7 4h10v16H7zM10 8h4m-4 4h4m-4 4h4M4 5v14m16-14v14"/></symbol>
+    <symbol id="feature-icon-google-booking" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="feature-icon-team-communication" viewBox="0 0 24 24"><path d="M16 13H8l-4 3V5h16v4M8 9h7m-3 7h4l4 3v-8h-2"/></symbol>
+    <symbol id="feature-icon-reception-display" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zm5 3a2 2 0 0 0 4 0M12 4V2"/></symbol>
+    <symbol id="feature-icon-online-payment" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+  </svg>
+  <section class="feature-intro" aria-labelledby="service-title">
     <div class="wrap">
-      <h1 id="service-title">GE-NYの機能・サービス</h1>
-      <p>歯科医院の予約管理、来院前の準備、継続来院のフォロー、院内での診療情報の共有をサポートします。</p>
-      <p class="service-note">以下は医院での活用イメージです。GE-NYでの提供機能・区分・料金は確認中です。</p>
-      <a class="btn" href="#plans">機能一覧を見る</a>
+      <nav class="feature-breadcrumb" aria-label="現在位置"><a href="../">TOP</a><span aria-hidden="true">›</span><span aria-current="page">機能・サービス</span></nav>
+      <div class="feature-intro-title">
+        <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-overview"></use></svg>
+        <div><span lang="en" class="feature-intro-label">FEATURE</span><h1 id="service-title">GE-NYの機能・サービス</h1></div>
+      </div>
     </div>
   </section>
-  <section id="plans" class="section feature-catalog" aria-labelledby="function-summary">
+  <section id="plans" class="feature-jump" aria-labelledby="feature-jump-title">
+    <div class="wrap">
+      <h2 id="feature-jump-title">機能を探す</h2>
+      <p>予約・受付から診療情報の共有まで、気になる機能を選ぶと詳しい説明に移動します。</p>
+      <p class="feature-jump-note">GE-NYの提供範囲や連携条件は、機能ごとの説明をご確認ください。</p>
+      <nav aria-labelledby="feature-jump-title">
+        <ul>
+          <li><a href="#web-booking"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-web-booking"></use></svg><span>予約簿・Web予約</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#web-intake"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-web-intake"></use></svg><span>Web問診</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#line-reminder"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-line-reminder"></use></svg><span>LINE連携</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#patient-followup"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-patient-followup"></use></svg><span>未予約患者の管理・分析</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#patient-app"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-patient-app"></use></svg><span>デジタル診察券</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#clinical-records"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-clinical-records"></use></svg><span>サブカルテ・検査記録</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#image-files"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-image-files"></use></svg><span>画像・資料管理</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#treatment-plan"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-treatment-plan"></use></svg><span>治療計画・患者説明資料</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#google-booking"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-google-booking"></use></svg><span>Google検索・マップからの予約</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#team-communication"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-team-communication"></use></svg><span>院内コミュニケーション</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#reception-display"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-reception-display"></use></svg><span>診療・会計の呼び出し</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+          <li><a href="#online-payment"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-online-payment"></use></svg><span>オンライン決済</span><svg class="feature-jump-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <section class="section feature-catalog" aria-labelledby="function-summary">
     <div class="wrap">
       <h2 class="h2" id="function-summary">機能一覧</h2>
       <nav aria-label="機能カテゴリ">
@@ -91,9 +214,9 @@
           <a href="#starter">活用イメージを見る ↗</a>
         </div>
         <div class="feature-items">
-          <article id="web-booking"><h4>予約簿・Web予約</h4><p>電話・窓口・Webの予約を一つの予約簿で確認できます。受付では診療台別の空き枠や来院状況を見ながら日程を調整し、患者さんは診療時間外でもWebから予約できます。</p></article>
-          <article id="web-intake"><h4>Web問診</h4><p>患者さんが来院前にスマートフォンで問診票を入力し、医院は受付前に回答を確認できます。医院ごとに質問項目を設定できます。</p></article>
-          <article id="line-reminder"><h4>LINE連携</h4><p>予約日前のリマインドや、次回の予約が決まっていない方への案内をLINEで送れます。医院のLINE公式アカウントが必要です。</p></article>
+          <article id="web-booking"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-web-booking"></use></svg><h4>予約簿・Web予約</h4><p>電話・窓口・Webの予約を一つの予約簿で確認できます。受付では診療台別の空き枠や来院状況を見ながら日程を調整し、患者さんは診療時間外でもWebから予約できます。</p></article>
+          <article id="web-intake"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-web-intake"></use></svg><h4>Web問診</h4><p>患者さんが来院前にスマートフォンで問診票を入力し、医院は受付前に回答を確認できます。医院ごとに質問項目を設定できます。</p></article>
+          <article id="line-reminder"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-line-reminder"></use></svg><h4>LINE連携</h4><p>予約日前のリマインドや、次回の予約が決まっていない方への案内をLINEで送れます。医院のLINE公式アカウントが必要です。</p></article>
         </div>
       </section>
       <section class="feature-group" id="feature-followup" aria-labelledby="feature-followup-title">
@@ -102,8 +225,8 @@
           <a href="#standard">活用イメージを見る ↗</a>
         </div>
         <div class="feature-items">
-          <article id="patient-followup"><h4>未予約患者の管理・分析</h4><p>次回予約がない方を抽出して再来院を案内し、新患数やキャンセル率、継続来院の状況を確認できます。患者リストや診療ステータスを使った担当者別フォローの提供範囲はご確認ください。</p></article>
-          <article id="patient-app"><h4>デジタル診察券</h4><p>患者さんが予約やお知らせをスマートフォンで確認できます。本人と家族の診察券をまとめて管理し、来院時のチェックインにも使えます。</p></article>
+          <article id="patient-followup"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-patient-followup"></use></svg><h4>未予約患者の管理・分析</h4><p>次回予約がない方を抽出して再来院を案内し、新患数やキャンセル率、継続来院の状況を確認できます。患者リストや診療ステータスを使った担当者別フォローの提供範囲はご確認ください。</p></article>
+          <article id="patient-app"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-patient-app"></use></svg><h4>デジタル診察券</h4><p>患者さんが予約やお知らせをスマートフォンで確認できます。本人と家族の診察券をまとめて管理し、来院時のチェックインにも使えます。</p></article>
         </div>
       </section>
       <section class="feature-group" id="feature-clinical" aria-labelledby="feature-clinical-title">
@@ -112,9 +235,9 @@
           <a href="#pro">活用イメージを見る ↗</a>
         </div>
         <div class="feature-items">
-          <article id="clinical-records"><h4>サブカルテ・検査記録</h4><p>歯科医師や歯科衛生士が職種別に経過を記録し、歯周組織検査や過去の記録を院内で確認できます。</p></article>
-          <article id="image-files"><h4>画像・資料管理</h4><p>口腔内写真やPDFを患者さんごとに整理し、診察券アプリを通じて医院と患者さんの間で共有できます。</p></article>
-          <article id="treatment-plan"><h4>治療計画・患者説明資料</h4><p>検査結果や口腔内写真などを参照して計画と説明資料を作成し、院内で治療方針や進捗を確認する使い方です。GE-NYでの提供範囲は確認中です。</p></article>
+          <article id="clinical-records"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-clinical-records"></use></svg><h4>サブカルテ・検査記録</h4><p>歯科医師や歯科衛生士が職種別に経過を記録し、歯周組織検査や過去の記録を院内で確認できます。</p></article>
+          <article id="image-files"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-image-files"></use></svg><h4>画像・資料管理</h4><p>口腔内写真やPDFを患者さんごとに整理し、診察券アプリを通じて医院と患者さんの間で共有できます。</p></article>
+          <article id="treatment-plan"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-treatment-plan"></use></svg><h4>治療計画・患者説明資料</h4><p>検査結果や口腔内写真などを参照して計画と説明資料を作成し、院内で治療方針や進捗を確認する使い方です。GE-NYでの提供範囲は確認中です。</p></article>
         </div>
       </section>
       <section class="feature-group" id="feature-connections" aria-labelledby="feature-connections-title">
@@ -123,10 +246,10 @@
           <a href="#compare">連携条件を見る ↗</a>
         </div>
         <div class="feature-items">
-          <article id="google-booking"><h4>Google検索・マップからの予約</h4><p>ジニーでは、医院を検索した患者さんがそのままWeb予約に進めます。GE-NYでの連携可否は導入時にご確認ください。</p></article>
-          <article id="team-communication"><h4>院内コミュニケーション</h4><p>ジニーでは、診療の進捗を院内の連絡ツールへ通知し、申し送りや症例相談に活用できます。GE-NYでの対応ツールと連携可否は確認中です。</p></article>
-          <article id="reception-display"><h4>診療・会計の呼び出し</h4><p>ジニーでは、待合室の画面に受付番号を表示して診療や会計を案内できます。GE-NYでの提供可否は確認中です。</p></article>
-          <article id="online-payment"><h4>オンライン決済</h4><p>ジニーでは、診察券アプリからクレジットカードで支払えます。GE-NYでの提供可否は確認中です。</p></article>
+          <article id="google-booking"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-google-booking"></use></svg><h4>Google検索・マップからの予約</h4><p>ジニーでは、医院を検索した患者さんがそのままWeb予約に進めます。GE-NYでの連携可否は導入時にご確認ください。</p></article>
+          <article id="team-communication"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-team-communication"></use></svg><h4>院内コミュニケーション</h4><p>ジニーでは、診療の進捗を院内の連絡ツールへ通知し、申し送りや症例相談に活用できます。GE-NYでの対応ツールと連携可否は確認中です。</p></article>
+          <article id="reception-display"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-reception-display"></use></svg><h4>診療・会計の呼び出し</h4><p>ジニーでは、待合室の画面に受付番号を表示して診療や会計を案内できます。GE-NYでの提供可否は確認中です。</p></article>
+          <article id="online-payment"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#feature-icon-online-payment"></use></svg><h4>オンライン決済</h4><p>ジニーでは、診察券アプリからクレジットカードで支払えます。GE-NYでの提供可否は確認中です。</p></article>
         </div>
       </section>
       <a class="feature-plan-link" href="../#plans-overview">GE-NYのプラン比較を見る ↗</a>
