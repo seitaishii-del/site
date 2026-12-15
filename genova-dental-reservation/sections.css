@@ -224,6 +224,13 @@
 
 .genie-actions { display: grid; gap: 0.75rem; }
 .genie-action { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4.5rem; padding: 0.75rem 1.15rem; border: 1px solid #ffffff50; border-radius: 0.85rem; background: #ffffff14; color: #fff; text-align: left; }
+#contact .genie-action.secondary {
+  border-color: #fff;
+  background: #fff;
+  color: var(--brand-ink);
+}
+#contact .genie-action.secondary i { background: #24242412; }
+#contact .genie-action:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .genie-action.primary { border-color: var(--brand-yellow); background: var(--brand-yellow); color: var(--brand-ink); }
 .genie-action:hover { box-shadow: 0 0 0 2px #ffffffa6; }
 .genie-action small { display: block; margin-bottom: 0.25rem; font-size: 0.7rem; letter-spacing: 0.1em; }

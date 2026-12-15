@@ -6,7 +6,7 @@
 .dental-photo{width:100%;height:100%;object-fit:cover;border-radius:18px}.editorial-module{padding:95px 0;border-bottom:1px solid #fdf8e7}.editorial-module.tinted{background:#fefdf8}.editorial-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}.editorial-layout.reverse{grid-template-columns:.92fr 1.08fr}.editorial-module h2{font-size:clamp(30px,3.5vw,45px);line-height:1.5;letter-spacing:-.06em}.editorial-module p{font-size:14px;color:#8a6315;line-height:2}.editorial-photo{height:340px;border-radius:22px;overflow:hidden;background:#fcf4db;box-shadow:0 20px 50px #8a63151c}.editorial-photo img{height:100%;width:100%;object-fit:cover}.editorial-asset{width:100%;max-height:350px;object-fit:contain}.editorial-figure{border-radius:22px;background:#fefaed;padding:25px;display:flex;align-items:center;justify-content:center;min-height:270px}.callout-bar{margin-top:34px;display:flex;align-items:center;gap:20px;padding:25px 29px;border-radius:14px;background:#fefbf3;border-left:5px solid #8a6315}.callout-bar b{font-size:20px}.highlight-flow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:35px}.flow-chip{flex:1;text-align:center;padding:20px 9px;background:white;border:1px solid #fcf2d5;border-radius:14px;font-size:13px;font-weight:800}.flow-arrow{font-size:26px;color:#8a6315}.image-note{font-size:13px!important;color:#614b25!important}.animated-icon{transition:transform .3s}.animated-icon:hover{transform:translateY(-5px) rotate(-3deg)}
 @media(max-width:800px){.editorial-layout,.editorial-layout.reverse{grid-template-columns:1fr;gap:30px}.editorial-module{padding:70px 0}.editorial-photo{height:250px}.highlight-flow{flex-direction:column}.flow-chip{width:100%}.flow-arrow{transform:rotate(90deg)}}
 </style><link rel="stylesheet" href="../theme.css?v=typography">
-<link rel="stylesheet" href="../sections.css?v=contrast">
+<link rel="stylesheet" href="../sections.css?v=contact">
 <link rel="icon" type="image/png" href="../assets/ge-ny-mark.png">
 <style>
 .feature-catalog { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
@@ -356,21 +356,14 @@
 <div class="genie-orbit"></div><div class="genie-screen"><div class="genie-screen-head"><span class="genie-screen-mark"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" alt="" width="188" height="108"></span><span>医院の予約一覧</span><i></i><i></i></div><div class="genie-screen-body"><div class="genie-screen-top"><b>予約カレンダー</b><span>日表示</span></div><div class="genie-week"><span>月</span><span>火</span><span class="is-day">水</span><span>木</span><span>金</span></div><div class="genie-table"><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt green"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt"></span><span></span><span class="is-appt green"></span><span></span></div></div></div>
 <div class="genie-phone"><div class="genie-phone-notch"></div><span>WEB予約</span><b>来院日時を選ぶ</b><div><i>10:00</i><i>11:30</i><i>14:00</i><i>15:30</i></div><small>日時を確認</small></div><span class="genie-visual-caption">画面イメージ</span>
 </div>
-<div class="genie-actions"><button type="button" class="genie-action primary" data-open-consult><span><small>CONTACT</small><strong>導入について相談する</strong></span><i aria-hidden="true">↗</i></button><a class="genie-action secondary" href="../#flow"><span><small>GUIDE</small><strong>導入までの流れを見る</strong></span><i aria-hidden="true">↑</i></a></div><p class="genie-contact-note">導入相談の受付窓口は準備中です。</p>
+<div class="genie-actions">
+  <a class="genie-action primary" href="https://genova.co.jp/service/contact.html"><strong>資料請求をする</strong><i aria-hidden="true">↗</i></a>
+  <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ、相談はこちら</strong><i aria-hidden="true">↗</i></a>
+</div>
+<p class="genie-contact-note">GENOVAのサービス窓口で、お問い合わせ内容に「GE-NYの資料請求」または「GE-NYの導入相談」とご記入ください。</p>
 </div></section>
-<dialog class="genie-consult-dialog" id="consult-dialog" aria-labelledby="consult-dialog-title">
-  <h2 id="consult-dialog-title">導入についてのご相談</h2>
-  <p>GE-NYの導入相談窓口は準備中です。</p>
-  <form method="dialog"><button class="btn btn-main">閉じる</button></form>
-</dialog>
 </main>
 
 <footer class="footer"><div class="wrap"><div><a class="ge-ny-logo" href="../" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="../assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="../assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><small>© GENOVA. Preview only.</small></div><div>GE-NY<br>歯科医院向け予約・患者管理クラウド</div></div></footer>
 
-<script>
-  const consultDialog = document.getElementById('consult-dialog');
-  document.querySelector('[data-open-consult]').addEventListener('click', () => {
-    consultDialog.showModal();
-  });
-</script>
 </body></html>
