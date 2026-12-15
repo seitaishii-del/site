@@ -252,3 +252,106 @@
 @media (max-width: 36rem) {
   .service-summary > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Readable text and clear boundaries across the GE-NY pages. */
+:root {
+  --brand-reading: #403a30;
+  --brand-outline: #a28a5a;
+  --brand-panel: #fff6e3;
+  --brand-number-ink: #5b3c08;
+  --brand-number-bg: #ffe19a;
+}
+
+#flow.flow { background: var(--brand-panel); }
+
+#flow .lead,
+#flow .step p,
+.faq details p {
+  color: var(--brand-reading);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+#flow .step {
+  border-color: var(--brand-outline);
+  box-shadow: 0 0.25rem 0.85rem #533c1610;
+}
+
+#flow .step b {
+  display: inline-grid;
+  min-width: 3.25rem;
+  min-height: 2.8rem;
+  padding: 0.25rem 0.7rem;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: var(--brand-number-bg);
+  color: var(--brand-number-ink);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+#choose-by-challenge .lead,
+#core-features .lead,
+.reference-story .story-intro > p:last-child,
+.reference-story .story-description,
+#product-screen .heading-copy,
+.service-overview .lead,
+.service-function-list p,
+.service-expanded p {
+  color: var(--brand-reading);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+#choose-by-challenge .issue,
+#core-features .mini-card,
+.service-overview .service-showcase,
+.service-expanded article,
+.service-detail .feature-catalog .feature-items article,
+.service-detail .feature-jump li a {
+  border-color: var(--brand-outline);
+}
+
+#choose-by-challenge .issue a,
+.service-detail .feature-group-heading a {
+  color: #60420e;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+#choose-by-challenge .issue a { font-size: 0.875rem; }
+#core-features .feature-num { color: #856026; }
+#core-features .mini-card p { color: var(--brand-reading); font-size: 0.9rem; }
+.faq details { border-color: var(--brand-outline); }
+
+.reference-story .story-nav a {
+  border: 1px solid var(--brand-outline);
+  background: #fff;
+  color: var(--brand-reading);
+  font-size: 0.875rem;
+}
+
+.reference-story .story-nav a:is([aria-current], :hover) {
+  border-color: #876524;
+  background: var(--brand-number-bg);
+  color: var(--brand-number-ink);
+}
+
+.service-detail .feature-catalog .feature-items p,
+.service-detail .feature-jump p {
+  color: var(--brand-reading);
+  font-size: 0.95rem;
+}
+
+.service-detail .feature-jump .feature-jump-note,
+.service-topic .service-note,
+.service-overview .service-note {
+  color: var(--brand-reading);
+  font-size: 0.875rem;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid #62430a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff;
+}
