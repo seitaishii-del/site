@@ -107,6 +107,118 @@
 </style><link rel="stylesheet" href="./theme.css?v=stack">
 <link rel="stylesheet" href="./sections.css">
 <style>
+.yellow-hero .hero-device-stage {
+  display: block;
+  aspect-ratio: 1.12;
+  background: radial-gradient(ellipse at 60% 24%, #fff7cd, #f5df99 58%, #d3c28d);
+}
+.yellow-hero .hero-device-stage::after { content: none; }
+.hero-device-stage .device-monitor {
+  position: absolute;
+  z-index: 1;
+  inset: 14% 8% auto 25%;
+  aspect-ratio: 1.58;
+  padding: 1.5% 1.5% 5%;
+  border-radius: 5% / 7%;
+  background: linear-gradient(165deg, #333, #141414 69%, #c9c9c7 70%, #f2efea 93%, #aaa);
+  box-shadow: 1rem 1.3rem 2.5rem #523e2742;
+  transform: rotate(-5deg);
+}
+.hero-device-stage .monitor-screen {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 3% / 4%;
+  background: radial-gradient(ellipse at 30% 20%, #ffea91, #ffc845 68%, #f0a91b);
+}
+.hero-device-stage .monitor-logo {
+  display: flex;
+  width: 63%;
+  align-items: center;
+  gap: 6%;
+}
+.yellow-hero .hero-device-stage .monitor-logo img {
+  position: static;
+  display: block;
+  width: 64%;
+  height: auto;
+  padding: 0;
+}
+.yellow-hero .hero-device-stage .monitor-logo img:first-child { width: 30%; }
+.hero-device-stage .device-monitor::after {
+  position: absolute;
+  inset: 98% 27% auto;
+  height: 25%;
+  background: linear-gradient(158deg, #ada9a3, #f8f6f1 68%, #b0aca6);
+  clip-path: polygon(35% 0, 65% 0, 72% 73%, 100% 88%, 100% 100%, 0 100%, 0 88%, 28% 73%);
+  content: "";
+}
+.hero-device-stage .device-laptop {
+  position: absolute;
+  z-index: 2;
+  inset: 49% auto auto 8%;
+  width: 57%;
+  transform: rotate(6deg);
+  filter: drop-shadow(0.6rem 1.1rem 1rem #34281955);
+}
+.hero-device-stage .laptop-screen {
+  container-type: inline-size;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  border: clamp(3px, 0.62vw, 8px) solid #292929;
+  border-radius: 5% / 8%;
+  background: #fffdf7;
+  color: #25221c;
+}
+.hero-device-stage .laptop-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4% 5%;
+  border-bottom: 1px solid #e9e3d3;
+  background: #fff;
+  font-size: 5cqw;
+}
+.hero-device-stage .laptop-topbar span { color: #735519; font-size: 0.74em; }
+.hero-device-stage .laptop-schedule {
+  display: grid;
+  grid-template-columns: 0.85fr repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+  padding: 4% 5%;
+  align-items: center;
+  font-size: 4cqw;
+  text-align: center;
+}
+.hero-device-stage .laptop-schedule span {
+  overflow: hidden;
+  padding: 0.9cqw 0;
+  border-radius: 2px;
+  background: #f0eee6;
+  white-space: nowrap;
+}
+.hero-device-stage .laptop-schedule .booked { background: #ffe29a; }
+.hero-device-stage .laptop-schedule .arrived { background: #deecd9; }
+.hero-device-stage .device-laptop::after {
+  display: block;
+  width: 112%;
+  height: clamp(0.35rem, 1vw, 0.75rem);
+  margin: -0.12rem -6% 0;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(#efefec, #a7a5a0);
+  content: "";
+}
+.yellow-hero .hero-device-stage figcaption {
+  inset: auto 5% 4% auto;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.3rem;
+  background: #fff8dd;
+  color: #4b3b20;
+  font-size: clamp(0.62rem, 1.15vw, 0.78rem);
+  box-shadow: 0 2px 6px #523e2720;
+}
 .yellow-hero .hero-actions {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   margin-top: 1.6rem;
@@ -188,9 +300,28 @@
         <a class="genie-action secondary" href="https://genova.co.jp/service/contact.html"><strong>問い合わせ・相談はこちら</strong><i aria-hidden="true">↗</i></a>
       </div>
     </div>
-    <figure class="yellow-hero-visual">
-      <img src="./assets/journey-clinic.png" alt="自然光が差し込む歯科診療室のイメージ" fetchpriority="high">
-      <figcaption><small lang="en">FOR CLINICS<br>FOR PEOPLE</small>予約の先にある<br>健やかな毎日へ</figcaption>
+    <figure class="yellow-hero-visual hero-device-stage" aria-label="GE-NYのロゴを表示するデスクトップPCと、予約簿を表示するノートPC">
+      <div class="device-monitor" aria-hidden="true">
+        <div class="monitor-screen">
+          <div class="monitor-logo">
+            <img src="./assets/ge-ny-mark.png" width="188" height="108" alt="">
+            <img src="./assets/ge-ny-wordmark.png" width="170" height="48" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="device-laptop" aria-hidden="true">
+        <div class="laptop-screen">
+          <div class="laptop-topbar"><b>予約カレンダー</b><span>日表示</span></div>
+          <div class="laptop-schedule">
+            <b>時間</b><b>診療台 1</b><b>診療台 2</b><b>診療台 3</b>
+            <time>09:00</time><span class="booked">初診</span><span class="arrived">来院済</span><span>空き</span>
+            <time>09:30</time><span>空き</span><span class="booked">定期検診</span><span class="booked">再診</span>
+            <time>10:00</time><span class="arrived">来院済</span><span>空き</span><span class="booked">初診</span>
+            <time>10:30</time><span class="booked">再診</span><span class="booked">定期検診</span><span>空き</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>予約管理の画面イメージ</figcaption>
     </figure>
   </div>
 </section>
