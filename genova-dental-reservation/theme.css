@@ -742,3 +742,26 @@ html {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   }
 }
+
+/* The square flow illustrations include their own step labels. */
+.reference-story .story-visual,
+.reference-story .story-card:nth-child(2) .story-visual {
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(0.35rem, 1vw, 0.75rem);
+  background: #fff;
+}
+.reference-story .story-visual img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+.reference-story .story-visual figcaption {
+  justify-self: center;
+  margin-block: 0.5rem 0;
+  text-align: center;
+}
