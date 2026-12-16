@@ -741,7 +741,17 @@
 <link rel="icon" type="image/png" href="./assets/ge-ny-mark.png">
 <script src="./story.js?v=stack" defer></script>
 <style>#product-screen .product-pc{min-height:0;height:auto}#product-screen .product-pc img{width:100%;height:auto;object-fit:contain}</style>
-</head>
+<style>
+.ge-ny-concept .concept-circles{width:min(100%,70rem);justify-content:center}
+.ge-ny-concept .concept-circles li{flex-basis:35%}
+.ge-ny-concept .concept-circles li+li{margin-inline-start:-2.5%}
+.ge-ny-concept .concept-circle-copy{width:68%}
+.ge-ny-concept .concept-icon{display:block;width:clamp(2rem,4vw,3rem);height:auto;margin:0 auto .8rem;color:#876018}
+.ge-ny-concept .concept-circle-copy h3{margin-bottom:.8rem}
+.ge-ny-concept .concept-circle-copy p{font-size:clamp(.85rem,1.2vw,1rem);line-height:1.8}
+.hero-device-stage .monitor-screen{background:#fff}
+@media(max-width:47.99rem){.ge-ny-concept .concept-circles{width:min(100%,19rem)}.ge-ny-concept .concept-circles li{flex:0 0 auto}.ge-ny-concept .concept-circles li+li{margin: .75rem 0 0}.ge-ny-concept .concept-circle-copy{width:72%}}
+</style></head>
 <body>
 <header class="header"><div class="wrap"><a class="ge-ny-logo" href="#top" aria-label="GE-NY トップページ"><img class="ge-ny-mark" src="./assets/ge-ny-mark.png" width="188" height="108" alt=""><span><img class="ge-ny-word" src="./assets/ge-ny-wordmark.png" width="170" height="48" alt=""></span></a><nav class="nav"><a href="#concept">選ばれる理由</a><a href="#features">活用イメージ</a><a href="./features/">機能・サービス</a><a href="#faq">FAQ</a><a class="btn btn-main" href="https://genova.co.jp/service/contact.html">資料請求</a></nav></div></header>
 <main id="top">
@@ -780,13 +790,13 @@
     <p class="concept-copy">予約・問診・診療記録を院内で共有し、来院後のフォローやスタッフの引き継ぎに活用できます。患者さんへの対応をチームで支えます。</p>
     <ul class="concept-circles" role="list">
       <li>
-        <div class="concept-circle-copy"><h3>診療</h3><p>スムーズな診療フローと質の高い患者対応で、日々の臨床業務を強力にサポート。</p></div>
+        <div class="concept-circle-copy"><svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-3-8-2-8 3 0 4 2 5 3 10 .5 3 3 3 4-1l1-3 1 3c1 4 3.5 4 4 1 1-5 3-6 3-10 0-5-5-6-8-3Z"/></svg><h3>診療</h3><p>スムーズな診療フローと質の高い患者対応で、日々の臨床業務を強力にサポート。</p></div>
       </li>
       <li>
-        <div class="concept-circle-copy"><h3>経営</h3><p>散逸しがちな医院データを一元管理し、持続可能で安定した経営基盤を構築。</p></div>
+        <div class="concept-circle-copy"><svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M8 16v-4m5 4V8m5 8V4"/></svg><h3>経営</h3><p>散逸しがちな医院データを一元管理し、持続可能で安定した経営基盤を構築。</p></div>
       </li>
       <li>
-        <div class="concept-circle-copy"><h3>教育</h3><p>業務の標準化とナレッジ共有により、スタッフが自律して活躍できる環境づくり。</p></div>
+        <div class="concept-circle-copy"><svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2Z M12 7v14"/></svg><h3>教育</h3><p>業務の標準化とナレッジ共有により、スタッフが自律して活躍できる環境づくり。</p></div>
       </li>
     </ul>
   </div>
